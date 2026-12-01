@@ -47,11 +47,10 @@ File: `1-s2.0-S2352146521009455-main.pdf`
 ### 3) Developing a Geospatial Framework for Calculating a 15-Minute City Index (FMCI): The Case of Quezon City
 File: `134261.pdf`
 
-- Main idea: The paper builds an index for 15-minute accessibility using geospatial frameworks.
-- Method: Service area analysis and network analysis for urban neighborhood accessibility, with a composite urban index.
-- Findings: The 15-minute city can be operationalized through measurable spatial indices, but results depend heavily on the chosen threshold and urban service mix.
-- Why it matters: It shows the value of translating the concept into a spatial index.
-- Relevance to thesis: This is one of the clearest methodological references for building an operational 15-minute city index.
+- Main idea: Mañago et al. (2025) operationalize six urban functions as a population-weighted index of pedestrian access.
+- Method: GIS walking service areas use a uniform speed of 70.62 m/min. The authors weight the six functions for different age groups and aggregate scores using the age composition of each barangay.
+- Findings: The results section reports 56 of 142 barangays with a full score (39.4%), and the conclusion reports 57. Global Moran’s I was 0.485, with high-score clusters mainly in the south and low-score clusters mainly in the north (§§3.3–4).
+- Relevance to thesis (network modeling, weighting, spatial equity): This is an empirical comparator for demographic weighting and spatial clustering. Its service-area scores measure reachability. Tehran’s 2SFCA additionally allocates capacity across competing demand. [DOI](https://doi.org/10.5220/0013426100003935)
 
 ### 4) Application of the 15-Minute City Criteria to a Metropolitan Area: A Case Study of the Metropolitan City of Cagliari, Italy
 File: `Application-of-the-15-Minute-City-Criteria-to-a-Metropolitan-Area_-A-Case-Study-of-the-Metropolitan-City-of-Cagliari-Italy.pdf`
@@ -146,11 +145,10 @@ File: `mdrsjrns-v3n2p97-en.pdf`
 ### 14) The 15-minute city concept: The case study within a neighbourhood of Thessaloniki
 File: `shoina-et-al-2024-the-15-minute-city-concept-the-case-study-within-a-neighbourhood-of-thessaloniki-1.pdf`
 
-- Main idea: The local neighborhood is the real scale at which the 15-minute city should be judged.
-- Method: Neighborhood case study with local service access analysis.
-- Findings: Local service distribution and walking conditions determine whether the neighborhood truly functions as a 15-minute urban unit.
-- Why it matters: It emphasizes that large-city indicators can hide important local inequities.
-- Relevance to thesis: Strongly relevant because Tehran is also a large city where neighborhood heterogeneity is central.
+- Main idea: Shoina et al. (2024) examine how the 15-minute city could be implemented in a Thessaloniki neighborhood.
+- Method: QGIS mapping using circular Euclidean buffers for 5, 10 and 15 minutes, combined with a SWOT analysis.
+- Findings: The case identifies local characteristics favorable to proximity planning and stresses public engagement. The authors flag circular buffers and the absence of observed origin–destination trips as limitations (p. 706).
+- Relevance to thesis (network modeling, neighborhood planning): The buffer limitation supports using pedestrian-network distances in Tehran. The case also informs interpretation of neighborhood-scale findings and the role of resident participation. [DOI](https://doi.org/10.1177/0734242X241259926)
 
 ### 15) Mapping the Implementation Practices of the 15-Minute City
 File: `smartcities-07-00083.pdf`
@@ -272,6 +270,62 @@ File: `100-Article Text-103-1-10-20261010.pdf`
 - Findings: A city’s service structure and accessibility performance determine whether the 15-minute objective is operationally achievable.
 - Why it matters: It strengthens the need for context-sensitive and evidence-based evaluation.
 - Relevance to thesis: It complements the earlier review by emphasizing that accessibility is a function of service structure, not just distance.
+
+### 3.13 15min City Score Toolkit – Urban Walkability Analytics
+File: `TT_Working Papers Collection_15min City Score Toolkit – Urban Walkability Analytics (2024)_Albashir et al_r02.pdf`
+
+- Main idea: Albashir et al. (2024) automate a proximity-based score in an open-source Python toolkit and QGIS plugin.
+- Method: The toolkit snaps H3 cell centroids to an OSM walking network and builds one-minute isochrones through minute 15. It applies exponential decay to the travel time to the nearest facility in each of eight equally weighted categories, then scales the sum to 0–100 (§3).
+- Findings: The working paper reports a demonstration across 112 cities and shows how a diagnostic map can expose category-level service gaps alongside the composite score (§§3.3–4).
+- Relevance to thesis (OSM data, network modeling, sensitivity analysis): The toolkit offers a proximity-only benchmark and an example of using a finer origin grid. Tehran’s capacity, population competition and survey weights measure additional components. The paper does not establish a per-metre decay coefficient for Tehran. [DOI](https://doi.org/10.5281/zenodo.14231533)
+
+### 3.14 A Persona-Based Approach for Identifying Accessibility Issues in Elderly and Disabled Users’ Interaction with Home Appliances
+File: `applsci-11-00368-v3.pdf`
+
+- Main idea: Lee et al. (2021) use evidence-based personas to communicate accessibility barriers in product design.
+- Method: Focus-group interviews and observation of 52 participants informed eight personas across four groups: people with visual, hearing or spinal cord impairments and older adults (§§2–3).
+- Findings: The persona cards reveal both shared and persona-specific barriers, including variation within each user group. The authors describe personas as a tool for defining problems and retain the need for direct user involvement (§5).
+- Relevance to thesis (persona design, indirect): The study offers a way to document within-group variation and trace persona characteristics to evidence. Its home-appliance setting provides no estimates of urban walking speed, service preferences or MCDA weights. [DOI](https://doi.org/10.3390/app11010368)
+
+### 3.15 Validation of Walk Score® for Estimating Neighborhood Walkability: An Analysis of Four US Metropolitan Areas
+File: `ijerph-08-04160.pdf`
+
+- Main idea: Duncan et al. (2011) test how well the historical Walk Score corresponds to independent GIS walkability indicators.
+- Method: The authors analyze 733 residential addresses in four U.S. metropolitan areas with 400, 800 and 1,600 m street-network buffers. They compare GIS indicators and Walk Score with Spearman correlations, including analyses that account for spatial autocorrelation (§2).
+- Findings: Retail destination and intersection density were among the indicators with significant moderate correlations. Strength varied by indicator and geography, and associations generally strengthened at the largest buffer (§§3–5).
+- Relevance to thesis (validation, sensitivity analysis): The study provides a design for comparing the Tehran index with external indicators at several scales. The historical score itself used straight-line distances (§2.4). The correlations support a proximity benchmark and provide no empirical calibration of Tehran’s per-capita saturation thresholds. [DOI](https://doi.org/10.3390/ijerph8114160)
+
+### 3.16 Developing personas for studying transport poverty – Case the City of Vantaa
+File: `master_Pirinen_Pinja_2022.pdf`
+
+- Main idea: Pirinen’s (2022) master’s thesis investigates how personas can make transport poverty visible in local planning.
+- Method: Twenty-one semi-structured interviews with Vantaa residents facing mobility challenges informed five qualitative personas (chapters 3–4).
+- Findings: Physical and economic constraints interact with urban design and transport provision. Examples include winter maintenance, travel costs, long journeys and difficulties navigating the transport environment (chapter 5).
+- Relevance to thesis (persona design, spatial equity): The study supports interpreting Tehran’s group-specific scores alongside residents’ experiences. The five personas characterize barriers in Vantaa and provide no numeric service preferences for Tehran. [Thesis at the City of Vantaa](https://www.vantaa.fi/sites/default/files/document/Diplomity%C3%B6%20Developing%20personas%20for%20studying%20transport%20poverty.pdf)
+
+### 3.17 Measures of spatial accessibility to health care in a GIS environment: Synthesis and a case study in the Chicago region
+File: `nihms-1714490.pdf`
+
+- Main idea: Luo and Wang (2003) formalize the two-step floating catchment area method and relate it to a gravity model for primary-care accessibility.
+- Method: For the ten-county Chicago region, the method first divides each physician location’s supply by the population within a network travel-time catchment, then sums reachable supply-to-population ratios at each demand location. The baseline uses equal weights inside the catchment. The authors compare several time thresholds and separately vary the gravity model’s friction parameter.
+- Findings: Larger catchments reduced spatial variance in 2SFCA scores in this case. Higher friction increased variance in the gravity model (sensitivity analysis and Table 1).
+- Relevance to thesis (2SFCA, spatial equity, sensitivity analysis): The paper establishes the two-step supply–demand structure. Tehran extends the baseline with exponential decay in both steps. The Chicago thresholds and friction parameters are specific to their travel setting and formulation. [DOI](https://doi.org/10.1068/b29120)
+
+### 3.18 Walk Score™ as a global estimate of neighborhood walkability
+File: `nihms238844.pdf`
+
+- Main idea: Carr et al. (2010) assess how a proximity score relates to objective conditions and residents’ perceptions.
+- Method: The authors used Pearson correlations to compare Walk Score with GIS measures and survey responses for the home addresses of 296 participants from two studies (Methods and Table 2).
+- Findings: Walk Score correlated positively with intersection density (`r = 0.81`), transit access (`r = 0.52`) and reported crime (`r = 0.52` in each of the two years examined). Its association with perceived access to nearby physical-activity facilities was statistically nonsignificant.
+- Relevance to thesis (validation, spatial equity): A proximity benchmark can check one dimension of the Tehran index. Reported safety, perceived access and other lived barriers merit separate interpretation. [DOI](https://doi.org/10.1016/j.amepre.2010.07.007)
+
+### 3.19 Introducing the “15-Minute City”: Sustainability, resilience and place identity in future post-pandemic cities
+File: `smartcities-04-00006.pdf`
+
+- Main idea: Moreno et al. (2021) connect everyday proximity with sustainability, resilience and place identity in post-pandemic planning.
+- Method: This conceptual paper reviews urban-planning debates and presents the 15-minute city through four dimensions: density, proximity, diversity and digitalization.
+- Findings: The framework describes six everyday functions, covering living, working, commerce, healthcare, education and entertainment. It proposes access by walking or cycling as part of a human-scale urban structure (§5).
+- Relevance to thesis (theory, service classification): The paper grounds the use of everyday urban functions as a starting point for defining Tehran’s survey categories. Service selection, pedestrian speed and MCDA weights require their own local justification. [DOI](https://doi.org/10.3390/smartcities4010006)
 
 ---
 

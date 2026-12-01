@@ -161,11 +161,11 @@
 
 #### ۲-۴-۳. مدل‌های حوزه آبریز شناور (2SFCA)
 
-مدل 2SFCA (Luo & Wang, 2003) دسترسی را در دو گام محاسبه می‌کند: (۱) نسبت ظرفیت هر مرکز خدماتی به جمعیت درون حوزه آبریز آن، (۲) جمع این نسبت‌ها برای هر نقطه تقاضا روی همه مراکز در دسترس. خروجی، «سهم سرانه» هر نقطه تقاضا از عرضه است و بنابراین هم عرضه و هم تقاضا را لحاظ می‌کند. نسخه‌های بعدی (مانند Enhanced 2SFCA) تابع تنزل مسافت را درون حوزه آبریز وارد کرده‌اند. `[تکمیل شود: منابع نسخه‌های توسعه‌یافته — مانند Luo & Qi (2009) برای E2SFCA — در papers/ موجود نیستند]`
+مدل 2SFCA (Luo & Wang, 2003) دسترسی را در دو گام محاسبه می‌کند: (۱) نسبت ظرفیت هر مرکز خدماتی به جمعیت درون حوزه آبریز آن، (۲) جمع این نسبت‌ها برای هر نقطه تقاضا روی همه مراکز در دسترس. خروجی، «سهم سرانه» هر نقطه تقاضا از عرضه است و بنابراین هم عرضه و هم تقاضا را لحاظ می‌کند. در نسخه پایه، تمام نقاط داخل حوزه آبریز وزن یکسان دارند. نویسندگان در مطالعه شیکاگو نشان دادند که افزایش آستانه زمانی 2SFCA پراکندگی مکانی امتیازها را کاهش می‌دهد. نسخه‌های توسعه‌یافته تنزل مسافت را درون حوزه آبریز وارد می‌کنند. `[تکمیل شود: منابع نسخه‌های توسعه‌یافته — مانند Luo & Qi (2009) برای E2SFCA — در papers/ موجود نیستند]`
 
 #### ۲-۴-۴. سقف اشباع و منطق Walk Score
 
-روش‌شناسی Walk Score (که اعتبار آن را دانکن و همکاران (Duncan et al., 2011) سنجیده‌اند) امتیاز هر دسته خدمات را با فاصله کاهش می‌دهد و تعداد مقاصد شمرده‌شده در هر دسته را محدود می‌کند. نتیجه این است که امتیاز نهایی کران‌دار می‌ماند و تراکم بیش از حد یک نوع کاربری امتیاز نامحدود ایجاد نمی‌کند. `[منبع تأیید شود: متن کامل در papers/ موجود نیست]`
+در روش رسمی Walk Score، امکانات در فاصله حداکثر پنج دقیقه پیاده‌روی بیشترین امتیاز را می‌گیرند و پس از ۳۰ دقیقه سهمی در امتیاز ندارند (Walk Score, n.d.). نسخه تاریخی بررسی‌شده در Duncan et al. (2011) با فاصله مستقیم امتیاز می‌داد و در مقایسه با سنجه‌های مستقل GIS، همبستگی‌ها بسته به سنجه، شهر و مقیاس متفاوت بودند. Carr et al. (2010) نیز رابطه معناداری با دسترسی ادراک‌شده به امکانات فعالیت بدنی نیافتند. این شواهد استفاده از Walk Score را برای مقایسه بُعد نزدیکی پشتیبانی می‌کنند. سقف سرانه‌ای تهران در بخش ۳-۷-۵ تعریف شده و مستندسازی مقدار هدف هر خدمت به شواهد محلی نیاز دارد.
 
 ### ۲-۵. وزن‌دهی و تصمیم‌گیری چندمعیاره در شاخص‌های شهر ۱۵ دقیقه‌ای
 
@@ -209,7 +209,7 @@
 
 ### ۲-۷. جمع‌بندی و شکاف پژوهشی
 
-1. **روش سنجش:** غلبه سنجه‌های دودویی و تجمعی با آستانه قطعی (ردیف‌های ۱، ۲، ۶، ۷، ۸). تنها مطالعه کالیاری تنزل مسافت را به کار برده است و **هیچ‌یک رقابت جمعیتی (2SFCA) را لحاظ نکرده‌اند.**
+1. **روش سنجش:** در مطالعات مقایسه‌ای جدول بخش ۲-۶-۱، سنجه‌های دودویی و تجمعی با آستانه قطعی رایج‌اند (ردیف‌های ۱، ۲، ۶، ۷، ۸). مطالعه کالیاری تنزل مسافت را به کار برده است. رقابت جمعیتی در هیچ‌یک از مطالعات آن جدول با 2SFCA سنجیده نشده است. در مجموعه گسترده‌تر منابع، Albashir et al. (2024) نمونه‌ای از تنزل نمایی در شاخص نزدیکی و Luo & Wang (2003) مبنای سنجش رقابت جمعیتی را ارائه می‌کنند.
 2. **ظرفیت خدمات:** به‌جز فضای سبز در بارسلون (مساحت)، خدمات به‌صورت نقطه‌ای و بدون ظرفیت شمرده شده‌اند.
 3. **منبع وزن‌ها:** عمدتاً کارشناس‌محور یا وزن برابر؛ پرسشنامه شهروندان نادر است.
 4. **مطالعات ایرانی:** کیفی، راهبردی یا تک‌محله‌ای؛ **هیچ ارزیابی کمّی شبکه‌مبنا در مقیاس کل تهران یافت نشد** (در محدوده منابع بررسی‌شده).
@@ -526,6 +526,12 @@ $$
 
 **موانع:** نبود داده جمعیت؛ منبع نامشخص برخی پارامترها.
 
+### ورودی ۲ — ۱۴۰۵/۰۹/۱۰ (2026-12-01)
+
+- هفت منبع به مرور ادبیات افزوده و خلاصه‌های دو مطالعه ثبت‌شده، کزون‌سیتی و تسالونیکی، با متن کامل تطبیق داده شد.
+- متن اصلی 2SFCA و دو مطالعه اعتبارسنجی Walk Score بررسی شد. گزارش اکنون وزن‌دهی در نسخه پایه 2SFCA، محدوده اعتبار مقایسه با Walk Score و نیاز به شواهد مستقل برای تعیین سرانه‌های ایده‌آل را روشن می‌کند.
+- مطالعه وانتا برای تفسیر عدالت حمل‌ونقل و طراحی پرسونای مبتنی بر داده، و مطالعه لوازم خانگی به‌عنوان نمونه‌ای غیرمستقیم از روش ساخت پرسونا بررسی شد. تعیین وزن‌های نهایی همچنان به داده‌های پرسشنامه تهران وابسته است.
+
 ---
 
 ## پیوست ج: جدول کامل متغیرها
@@ -573,37 +579,47 @@ $$
 
 ### منابع انگلیسی و سایر زبان‌ها
 
+Albashir, A., Messa, F., Presicce, D., Pedrazzoli, A., & Gorrini, A. (2024). *15min City Score Toolkit – Urban Walkability Analytics* (Transform Transport Working Papers Collection, Paper 2). Zenodo. https://doi.org/10.5281/zenodo.14231533
+
 Allam, Z., Khavarian-Garmsir, A. R., Lassaube, U., Chabaud, D., & Moreno, C. (2024). Mapping the implementation practices of the 15-minute city. *Smart Cities, 7*(4), 2094–2109. https://doi.org/10.3390/smartcities7040083
 
 Alves, F., Cruz, S., Ribeiro, A., Bastos Silva, A., Martins, J., & Cunha, I. (2020). Walkability index for elderly health: A proposal. *Sustainability, 12*(18), 7360. https://doi.org/10.3390/su12187360
 
 Brownrigg-Gleeson, M. L., Monzon, A., & Alonso, A. (2024). Diseñando la Ciudad de los 15 minutos a escala calle: Un análisis bottom-up de la proximidad social [Designing the 15-minute city at street level: A bottom-up analysis of social proximity]. *Ciudad y Territorio Estudios Territoriales, 56*(220), 369–390. https://doi.org/10.37230/CyTET.2024.220.1
 
+Carr, L. J., Dunsiger, S. I., & Marcus, B. H. (2010). Walk Score™ as a global estimate of neighborhood walkability. *American Journal of Preventive Medicine, 39*(5), 460–463. https://doi.org/10.1016/j.amepre.2010.07.007
+
 Caselli, B., Carra, M., Rossetti, S., & Zazzi, M. (2021). From urban planning techniques to 15-minute neighbourhoods: A theoretical framework and GIS-based analysis of pedestrian accessibility to public services. *European Transport \ Trasporti Europei, 85*, Paper 10. https://doi.org/10.48295/ET.2021.85.10
 
 Caselli, B., Carra, M., Rossetti, S., & Zazzi, M. (2022). Exploring the 15-minute neighbourhoods: An evaluation based on the walkability performance to public facilities. *Transportation Research Procedia, 60*, 346–353. `[تکمیل شود: DOI]`
 
-Duncan, D. T., Aldstadt, J., Whalen, J., Melly, S. J., & Gortmaker, S. L. (2011). Validation of Walk Score® for estimating neighborhood walkability: An analysis of four US metropolitan areas. *International Journal of Environmental Research and Public Health, 8*(11), 4160–4179. `[منبع تأیید شود: در papers/ موجود نیست]`
+Duncan, D. T., Aldstadt, J., Whalen, J., Melly, S. J., & Gortmaker, S. L. (2011). Validation of Walk Score® for estimating neighborhood walkability: An analysis of four US metropolitan areas. *International Journal of Environmental Research and Public Health, 8*(11), 4160–4179. https://doi.org/10.3390/ijerph8114160
 
 Grădinaru, A. P., Badea, A.-C., Ene, A., & Badea, G. (2025). The integration of geospatial analyses based on AI in GIS in the context of the "15-minute city" concept. *E3S Web of Conferences, 608*, 05008. https://doi.org/10.1051/e3sconf/202560805008
 
 Koljensic, P. (2022). *Analysis of 15-minute city index regarding spatial and sociodemographic attributes: Based on a case study of Amsterdam* [Master's thesis, Technische Universität Wien & Tongji University].
 
-Luo, W., & Wang, F. (2003). Measures of spatial accessibility to health care in a GIS environment: Synthesis and a case study in the Chicago region. *Environment and Planning B: Planning and Design, 30*(6), 865–884. `[منبع تأیید شود: در papers/ موجود نیست]`
+Lee, J. H., Kim, Y. M., Rhiu, I., & Yun, M. H. (2021). A persona-based approach for identifying accessibility issues in elderly and disabled users’ interaction with home appliances. *Applied Sciences, 11*(1), 368. https://doi.org/10.3390/app11010368
+
+Luo, W., & Wang, F. (2003). Measures of spatial accessibility to health care in a GIS environment: Synthesis and a case study in the Chicago region. *Environment and Planning B: Planning and Design, 30*(6), 865–884. https://doi.org/10.1068/b29120
 
 Mañago, C. A. R., Nasalita, M. G., Saveron, C. V., Sunga, Y. A. D., & Claridades, A. R. C. (2025). Developing a geospatial framework for calculating a 15-minute city index (FMCI): The case of Quezon City. In *Proceedings of the 11th International Conference on Geographical Information Systems Theory, Applications and Management (GISTAM 2025)* (pp. 73–84). SciTePress. https://doi.org/10.5220/0013426100003935
 
 Metwally, E., Menshway, Y., & Zaki, F. M. (2025). The role of geographic information systems in promoting the 15-minute city concept for sustainable urban using network analysis: A case study: El Rehab City. *Mansoura Engineering Journal, 50*. https://doi.org/10.58491/2735-4202.3260 `[تکمیل شود: شماره و صفحات]`
 
-Moreno, C., Allam, Z., Chabaud, D., Gall, C., & Pratlong, F. (2021). Introducing the "15-minute city": Sustainability, resilience and place identity in future post-pandemic cities. *Smart Cities, 4*(1), 93–111. `[منبع تأیید شود: در papers/ موجود نیست]`
+Moreno, C., Allam, Z., Chabaud, D., Gall, C., & Pratlong, F. (2021). Introducing the "15-minute city": Sustainability, resilience and place identity in future post-pandemic cities. *Smart Cities, 4*(1), 93–111. https://doi.org/10.3390/smartcities4010006
 
 Murgante, B., & Annunziata, A. (2025). Application of the 15-minute city criteria to a metropolitan area: A case study of the metropolitan city of Cagliari, Italy. *International Journal of E-Planning Research, 14*(1). https://doi.org/10.4018/IJEPR.371757
+
+Pirinen, P. (2022). *Developing personas for studying transport poverty: Case the City of Vantaa* [Master’s thesis, Aalto University]. City of Vantaa. https://www.vantaa.fi/sites/default/files/document/Diplomity%C3%B6%20Developing%20personas%20for%20studying%20transport%20poverty.pdf
 
 Plaza-Herrera, D., & Mercadé-Aloy, J. (2025). Inclusive 15-minute cities: An age-sensitive assessment of active accessibility in the metropolitan area of Barcelona. *Cities, 165*, 106091. https://doi.org/10.1016/j.cities.2025.106091
 
 Sheyki, F., & Babakhani, M. (2022). Post-pandemic urban planning: Applying the 15-minute city approach in Iranian cities (Case study: Mehrshahr, Karaj). *Urban Design Discourse, 3*(2), 97–114.
 
 Shoina, M., Voukkali, I., Anagnostopoulos, A., Papamichael, I., Stylianou, M., & Zorpas, A. A. (2024). The 15-minute city concept: The case study within a neighbourhood of Thessaloniki. *Waste Management & Research, 42*(8), 694–710. https://doi.org/10.1177/0734242X241259926
+
+Walk Score. (n.d.). *Walk Score methodology*. https://www.walkscore.com/methodology.shtml
 
 Weng, M., Ding, N., Li, J., Jin, X., Xiao, H., He, Z., & Su, S. (2019). The 15-minute walkable neighborhoods: Measurement, social inequalities and implications for building healthy communities in urban China. *Journal of Transport & Health, 13*, 259–273. `[منبع تأیید شود: در papers/ موجود نیست]`
 
