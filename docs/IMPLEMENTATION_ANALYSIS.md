@@ -1,12 +1,12 @@
 # Implementation Analysis: 15-Minute City Accessibility and Spatial Justice Model
 
-This document reviews the implementation in [src/main.py](src/main.py) and explains its theoretical basis, the exact literature behind each algorithm, and whether the implementation is scientifically valid according to the resources used in this project.
+This document reviews the implementation in [src/main.py](../src/main.py) and explains its theoretical basis, the exact literature behind each algorithm, and whether the implementation is scientifically valid according to the resources used in this project.
 
 ---
 
 ## 1. Overall assessment
 
-The current implementation is methodologically consistent with the research design described in [AGENTS.md](AGENTS.md), [CLAUDE.md](CLAUDE.md), and [THESIS_REPORT.md](THESIS_REPORT.md). The structure of the code follows the established logic of:
+The current implementation is methodologically consistent with the research design described in [AGENTS.md](../AGENTS.md), [CLAUDE.md](../CLAUDE.md), and [THESIS_REPORT.md](../THESIS_REPORT.md). The structure of the code follows the established logic of:
 
 - 15-minute city accessibility concept from Moreno et al. (2021)
 - distance decay from Weng et al. (2019)
@@ -60,7 +60,7 @@ This is consistent with a 15-minute walking threshold because:
 
 - 15 minutes × 80 m/min ≈ 1200 meters
 - The model explicitly uses network distance rather than straight-line distance
-- This matches the project standard in [AGENTS.md](AGENTS.md) and [CLAUDE.md](CLAUDE.md)
+- This matches the project standard in [AGENTS.md](../AGENTS.md) and [CLAUDE.md](../CLAUDE.md)
 
 Evidence from the literature:
 
@@ -81,7 +81,7 @@ The network-based implementation is:
 
 This logic is standard in urban accessibility research using GIS and OSM. It is the correct method for computing path-based service reachability on a pedestrian network, rather than using Euclidean distance.
 
-This is consistent with the literature cited in [THESIS_REPORT.md](THESIS_REPORT.md), especially:
+This is consistent with the literature cited in [THESIS_REPORT.md](../THESIS_REPORT.md), especially:
 
 - Murgante & Annunziata (2025)
 - Mañago et al. (2025)
@@ -114,7 +114,7 @@ This is a direct implementation of the exponential distance decay used in the li
 
 - Weng et al. (2019)
 - Murgante & Annunziata (2025)
-- the project design in [AGENTS.md](AGENTS.md)
+- the project design in [AGENTS.md](../AGENTS.md)
 
 This matches the mathematical structure described in the project documentation:
 
@@ -128,7 +128,7 @@ Source-specific evidence:
 
 - Weng et al. (2019): in the abstract and method sections, the authors explicitly use an exponential distance-decay function to model accessibility decline with distance. This is the closest direct match to the code’s `exp(-beta * d)` term. Quality: high.
 - Murgante & Annunziata (2025): in the method section they use an attraction-reach approach with a distance-decay logic over a 1200 m threshold, which is conceptually similar to the current implementation. Quality: high.
-- The project documentation in [AGENTS.md](AGENTS.md) also formalizes the same structure mathematically, which gives a consistent research standard for the implementation. Quality: high as an internal methodological specification.
+- The project documentation in [AGENTS.md](../AGENTS.md) also formalizes the same structure mathematically, which gives a consistent research standard for the implementation. Quality: high as an internal methodological specification.
 
 The key point is that the decay is not just a convenience—it is a well-established method for preventing all destinations within the threshold from being treated as equally valuable.
 
@@ -158,7 +158,7 @@ Why it is correct:
 Source-specific evidence:
 
 - Luo & Wang (2003): this paper is the foundational source for the 2SFCA method. In the abstract and method sections, the authors formalize the two-stage supply-demand logic and show that access is a function of both service availability and demand pressure. This is the direct methodological source behind the script’s `poi_supply_ratios` and neighborhood-level aggregation. Quality: very high.
-- The project documentation in [THESIS_REPORT.md](THESIS_REPORT.md) and [AGENTS.md](AGENTS.md) explicitly explains the use of 2SFCA with distance decay and saturation, which is a faithful extension of the original method rather than a deviation from it. Quality: high.
+- The project documentation in [THESIS_REPORT.md](../THESIS_REPORT.md) and [AGENTS.md](../AGENTS.md) explicitly explains the use of 2SFCA with distance decay and saturation, which is a faithful extension of the original method rather than a deviation from it. Quality: high.
 - The enhanced version of the method (as discussed in the literature review and project notes) adds continuous decay within the catchment, which is exactly what the code does through the `exp(-beta * dist)` term. Quality: high.
 
 This is the proper conceptual foundation for spatial justice analysis.
@@ -185,7 +185,7 @@ Source-specific evidence:
 
 - Duncan et al. (2011) / Walk Score methodology: in the methodological discussion, the value of a given service is treated as meaningful only up to a threshold of adequate access; beyond that, returns diminish. This is the direct conceptual basis for the code’s `min(raw_ratio / ideal, 1.0)` formula. Quality: high.
 - Plaza-Herrera & Mercadé-Aloy (2025): the paper’s abstract and methods explicitly discuss age-sensitive accessibility and threshold-based evaluation of service adequacy, which supports the idea that accessibility should be normalized rather than left unbounded. Quality: high.
-- The project specification in [AGENTS.md](AGENTS.md) also formalizes the same logic as a research rule: after reaching the ideal threshold, the score saturates. This is consistent with the broader literature and not an ad hoc design decision. Quality: high.
+- The project specification in [AGENTS.md](../AGENTS.md) also formalizes the same logic as a research rule: after reaching the ideal threshold, the score saturates. This is consistent with the broader literature and not an ad hoc design decision. Quality: high.
 
 This is one of the most defensible aspects of the model.
 
@@ -216,7 +216,7 @@ The function `get_category_from_tags` maps environmental tags such as:
 
 to the research categories such as `q14_park`, `q18_bus_stop`, `q4_hospital`, etc.
 
-This is aligned with the mapping table in [AGENTS.md](AGENTS.md) and the code design in [CLAUDE.md](CLAUDE.md).
+This is aligned with the mapping table in [AGENTS.md](../AGENTS.md) and the code design in [CLAUDE.md](../CLAUDE.md).
 
 Why it is correct:
 
@@ -226,7 +226,7 @@ Why it is correct:
 
 Source-specific evidence:
 
-- The variable-to-tag mapping is supported by the project’s literature synthesis in [THESIS_REPORT.md](THESIS_REPORT.md), which draws directly from the reviewed studies that use OSM and GIS to operationalize services such as parks, schools, transit, and healthcare. Quality: medium to high, because the literature is methodologically supportive but not all papers share the exact same OSM tag taxonomy.
+- The variable-to-tag mapping is supported by the project’s literature synthesis in [THESIS_REPORT.md](../THESIS_REPORT.md), which draws directly from the reviewed studies that use OSM and GIS to operationalize services such as parks, schools, transit, and healthcare. Quality: medium to high, because the literature is methodologically supportive but not all papers share the exact same OSM tag taxonomy.
 - In the core 15-minute city papers, the method is consistently built on service categories (education, retail, recreation, health, transit, public facilities), and the code follows the same category structure. Quality: high for conceptual alignment.
 - The practical issue is not the logic of the mapping itself, but the quality of tagging in OSM. Some categories are not consistently coded, so edge-case errors are possible. This is a known limitation of the data source, not a flaw in the general method. Quality: high.
 
@@ -263,7 +263,7 @@ The code contains:
 
 - `if "population" not in regions.columns: regions["population"] = 5000`
 
-This is explicitly identified in [AGENTS.md](AGENTS.md) as a temporary fallback and is not acceptable as a final scientific result.
+This is explicitly identified in [AGENTS.md](../AGENTS.md) as a temporary fallback and is not acceptable as a final scientific result.
 
 Why this matters:
 
@@ -282,7 +282,7 @@ The script uses:
 
 This is a common simplification, but it creates a Modifiable Areal Unit Problem (MAUP) and ignores internal variation within large neighborhoods.
 
-This is discussed explicitly in [AGENTS.md](AGENTS.md) as a known limitation.
+This is discussed explicitly in [AGENTS.md](../AGENTS.md) as a known limitation.
 
 Valid in a prototype, but not ideal for final scientific claims.
 
@@ -341,7 +341,7 @@ So the answer is:
 
 ## 7. Final scientific judgment
 
-The implementation in [src/main.py](src/main.py) is a good and defensible prototype of the chosen research design. It is aligned with the main streams of literature used in the project:
+The implementation in [src/main.py](../src/main.py) is a good and defensible prototype of the chosen research design. It is aligned with the main streams of literature used in the project:
 
 - 15-minute city concept: Moreno et al. (2021)
 - pedestrian network accessibility: Caselli et al. (2021), Mañago et al. (2025)

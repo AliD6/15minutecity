@@ -7,8 +7,8 @@ This document groups unfinished work by research component. Implementing and val
 ## 1. Literature review and theoretical foundation
 
 ### Completed
-- Papers in `papers/` reviewed and summarized in `LITERATURE_REVIEW_SUMMARY.md`.
-- Implementation analysis documented in `IMPLEMENTATION_ANALYSIS.md`.
+- Papers in `papers/` reviewed and summarized in [the literature review summary](LITERATURE_REVIEW_SUMMARY.md).
+- Implementation analysis documented in [the technical review](IMPLEMENTATION_ANALYSIS.md).
 - Theoretical and methodological foundations for the 15-minute city, accessibility, distance decay, and 2SFCA documented.
 
 ### Remaining
@@ -27,11 +27,17 @@ This work package covers the full score calculation, from demand and service dat
 - Core calculation pipeline implemented in `src/main.py`: walk-network distance, distance decay, 2SFCA-style supply-demand calculation, score capping, weighted aggregation, and output generation.
 - OSM category mapping and network-node assignment implemented.
 - Capacity and geometry processing logic established.
+- Questionnaire responses collected and held by the researcher. They will be added to the repository in a later phase.
+- Research design specifies that personas are derived from questionnaire responses and differ in service-importance weights and walking speeds.
+- Walking speeds will be assumed from published research using each persona's mean age and other relevant characteristics.
 
 ### Remaining
 - Obtain neighborhood or statistical-block population data and incorporate population-based demand into the calculation.
-- Implement the questionnaire-based MCDA weight-derivation workflow: determine and document the response-to-weight procedure, calculate and validate the weights (including AHP consistency checks if AHP is used), and make the process reproducible.
-- Connect the resulting MCDA weights to the index calculation. The currently configured weights are provisional inputs for the existing pipeline; deriving the research weights is planned work in this work package, not a defect in `main.py`.
+- Once the questionnaire responses are added, define and document a reproducible procedure for deriving and interpreting personas from them.
+- Determine and document the response-to-weight procedure and calculate and validate service-importance weights for each persona (including AHP consistency checks if AHP is used).
+- Select and cite the studies used to assign walking speeds. Document which characteristics inform each assignment and record the assumed values.
+- Apply persona-specific weights to the index and walking speeds to the 15-minute network catchments. The current pipeline uses one provisional weight set and a 1,200 m baseline catchment.
+- Decide which outputs to report, including how to present persona-specific results and whether to report an aggregate index.
 - Validate that the implemented OSM-tag-to-questionnaire-category mapping matches the study's predefined categories.
 - Check consistent treatment of point and polygon features, capacity values, and missing or poorly tagged facilities.
 - Correct and validate spatial calculations that require a projected CRS, including neighborhood demand-point/centroid generation.
@@ -88,7 +94,7 @@ This work package covers the full score calculation, from demand and service dat
 
 ## 6. Priority sequence
 
-1. Implement population-based demand and the questionnaire-based MCDA weight-derivation workflow within the score-calculation work package.
+1. Connect population data. Once the questionnaire responses are added, derive the personas and implement persona-specific service weights and walking speeds.
 2. Validate the implemented category mapping and spatial processing, then pilot and validate score calculations.
 3. Run the full calculation and sensitivity analyses.
 4. Conduct spatial-equity analysis and interpret the results.
