@@ -6,7 +6,7 @@ This document reviews the implementation in [src/main.py](../src/main.py) and ex
 
 ## 1. Overall assessment
 
-The current implementation is methodologically consistent with the research design described in [AGENTS.md](../AGENTS.md), [CLAUDE.md](../CLAUDE.md), and [THESIS_REPORT.md](../THESIS_REPORT.md). The structure of the code follows the established logic of:
+The current implementation is methodologically consistent with the research design described in [AGENTS.md](../AGENTS.md), [CLAUDE.md](../CLAUDE.md), and [THESIS_REPORT.qmd](../THESIS_REPORT.qmd). The structure of the code follows the established logic of:
 
 - 15-minute city accessibility concept from Moreno et al. (2021)
 - distance decay from Weng et al. (2019)
@@ -81,7 +81,7 @@ The network-based implementation is:
 
 This logic is standard in urban accessibility research using GIS and OSM. It is the correct method for computing path-based service reachability on a pedestrian network, rather than using Euclidean distance.
 
-This is consistent with the literature cited in [THESIS_REPORT.md](../THESIS_REPORT.md), especially:
+This is consistent with the literature cited in [THESIS_REPORT.qmd](../THESIS_REPORT.qmd), especially:
 
 - Murgante & Annunziata (2025)
 - Mañago et al. (2025)
@@ -158,7 +158,7 @@ Why it is correct:
 Source-specific evidence:
 
 - Luo & Wang (2003): this paper is the foundational source for the 2SFCA method. In the abstract and method sections, the authors formalize the two-stage supply-demand logic and show that access is a function of both service availability and demand pressure. This is the direct methodological source behind the script’s `poi_supply_ratios` and neighborhood-level aggregation. Quality: very high.
-- The project documentation in [THESIS_REPORT.md](../THESIS_REPORT.md) and [AGENTS.md](../AGENTS.md) explicitly explains the use of 2SFCA with distance decay and saturation, which is a faithful extension of the original method rather than a deviation from it. Quality: high.
+- The project documentation in [THESIS_REPORT.qmd](../THESIS_REPORT.qmd) and [AGENTS.md](../AGENTS.md) explicitly explains the use of 2SFCA with distance decay and saturation, which is a faithful extension of the original method rather than a deviation from it. Quality: high.
 - The enhanced version of the method (as discussed in the literature review and project notes) adds continuous decay within the catchment, which is exactly what the code does through the `exp(-beta * dist)` term. Quality: high.
 
 This is the proper conceptual foundation for spatial justice analysis.
@@ -226,7 +226,7 @@ Why it is correct:
 
 Source-specific evidence:
 
-- The variable-to-tag mapping is supported by the project’s literature synthesis in [THESIS_REPORT.md](../THESIS_REPORT.md), which draws directly from the reviewed studies that use OSM and GIS to operationalize services such as parks, schools, transit, and healthcare. Quality: medium to high, because the literature is methodologically supportive but not all papers share the exact same OSM tag taxonomy.
+- The variable-to-tag mapping is supported by the project’s literature synthesis in [THESIS_REPORT.qmd](../THESIS_REPORT.qmd), which draws directly from the reviewed studies that use OSM and GIS to operationalize services such as parks, schools, transit, and healthcare. Quality: medium to high, because the literature is methodologically supportive but not all papers share the exact same OSM tag taxonomy.
 - In the core 15-minute city papers, the method is consistently built on service categories (education, retail, recreation, health, transit, public facilities), and the code follows the same category structure. Quality: high for conceptual alignment.
 - The practical issue is not the logic of the mapping itself, but the quality of tagging in OSM. Some categories are not consistently coded, so edge-case errors are possible. This is a known limitation of the data source, not a flaw in the general method. Quality: high.
 

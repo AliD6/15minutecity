@@ -5,3 +5,8 @@ __pycache__/
 cache/
 results/
 15min_city_tehran.log
+/.quarto/
+/_site/
+/_publish/
+
+**/*.quarto_ipynb
