@@ -2,6 +2,8 @@
 
 This document groups unfinished work by research component. Implementing and validating the 15-minute city accessibility score is one component of the broader thesis, alongside literature synthesis, spatial-equity analysis, and thesis writing.
 
+See the [changelog and request log](CHANGELOG.md) for the reviews, decisions, and questions that inform these items.
+
 ---
 
 ## 1. Literature review and theoretical foundation
@@ -39,9 +41,11 @@ This work package covers the full score calculation, from demand and service dat
 - Apply persona-specific weights to the index and walking speeds to the 15-minute network catchments. The current pipeline uses one provisional weight set and a 1,200 m baseline catchment.
 - Decide which outputs to report, including how to present persona-specific results and whether to report an aggregate index.
 - Validate that the implemented OSM-tag-to-questionnaire-category mapping matches the study's predefined categories.
+- Align the OSM query and the classifier. The classifier accepts healthcare-only and railway-only tags omitted from the query, and its broad railway-station rule can assign a non-metro station to the metro category.
 - Check consistent treatment of point and polygon features, capacity values, and missing or poorly tagged facilities.
+- Validate finite, positive input populations and capacities before scoring. Document and log when default area or inferred hospital capacity is used.
 - Correct and validate spatial calculations that require a projected CRS, including neighborhood demand-point/centroid generation.
-- Run a pilot on a subset of neighborhoods, inspect intermediate values and output ranges, then execute the full Tehran calculation.
+- Run a pilot on a subset of neighborhoods, keeping nearby demand that competes for facilities in the first 2SFCA step. Inspect intermediate values and output ranges before a full Tehran calculation.
 - Run sensitivity analysis for the distance-decay parameter and access threshold; assess weight sensitivity after the MCDA weight workflow is implemented.
 - Check whether `score_q*` columns and `Index_15Min` are within expected ranges and scientifically plausible.
 - Finalize a reproducible end-to-end workflow and ensure outputs can be regenerated from documented inputs and parameters.

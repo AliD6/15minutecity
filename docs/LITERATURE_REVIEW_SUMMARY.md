@@ -2,6 +2,8 @@
 
 This document summarizes the papers stored in the `papers/` folder and translates them into a research background for the thesis on spatial justice and the 15-minute city in Tehran.
 
+See the [changelog](CHANGELOG.md#r-007) for the request and review that established the relevance ratings.
+
 ## How to read the relevance ratings
 
 Each paper has a **Thesis relevance** rating, a specific use in the Tehran study, and, where applicable, a limit on transferring its findings or parameters. The rating measures fit to the current thesis design. Assess the strength and type of evidence separately before citing the paper or adopting a method.

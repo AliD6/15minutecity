@@ -2,6 +2,8 @@
 
 This document reviews the implementation in [src/main.py](../src/main.py) and explains its theoretical basis, the exact literature behind each algorithm, and whether the implementation is scientifically valid according to the resources used in this project.
 
+See the [implementation review log](CHANGELOG.md#r-014) for the latest code review, synthetic checks, and open questions.
+
 ---
 
 ## 1. Overall assessment
