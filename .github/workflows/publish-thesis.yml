@@ -40,6 +40,7 @@ jobs:
         run: |
           install -Dm644 _site/index.html _publish/index.html
           install -Dm644 _site/THESIS_REPORT.pdf _publish/THESIS_REPORT.pdf
+          install -Dm644 assets/fonts/Vazirmatn-OFL.txt _publish/Vazirmatn-OFL.txt
 
       - name: Upload HTML and PDF
         uses: actions/upload-artifact@v4

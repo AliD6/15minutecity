@@ -175,7 +175,7 @@ assert regions[INDEX_COL].between(0, 100).all()
 
 ### ساخت و انتشار پایان‌نامه
 
-- از ریشهٔ مخزن `quarto render` را اجرا کنید. خروجی راست‌به‌چپ HTML در `_site/index.html` و نسخهٔ PDF در `_site/THESIS_REPORT.pdf` ساخته می‌شود. برای PDF، فونت‌های DejaVu Sans و DejaVu Sans Mono باید در دسترس باشند.
+- از ریشهٔ مخزن `quarto render` را اجرا کنید. خروجی راست‌به‌چپ HTML در `_site/index.html` با فونت وزیرمتن جاسازی‌شده ساخته می‌شود. نسخهٔ PDF در `_site/THESIS_REPORT.pdf` ساخته می‌شود و به فونت‌های DejaVu Sans و DejaVu Sans Mono نیاز دارد.
 - فرمول‌ها را با نشانه‌گذاری ریاضی Markdown بنویسید. نمودارهای شماتیک را می‌توان با بلوک Graphviz افزود. برای نمودارهای یافته‌ها، خروجی قابل بازتولید SVG یا PNG را با مسیر نسبی، عنوان و متن جایگزین درج کنید.
 - [گردش‌کار انتشار](.github/workflows/publish-thesis.yml) در درخواست‌های ادغام به `main` خروجی می‌سازد و پس از push به `main` آن را روی GitHub Pages منتشر می‌کند. بستهٔ `thesis` در بخش Artifacts هر اجرا شامل HTML و PDF است.
 - برای فعال‌سازی انتشار، در مخزن GitHub به **Settings → Pages → Build and deployment** بروید و **Source** را روی **GitHub Actions** بگذارید. پس از ارسال فایل‌ها به `main`، وضعیت را در **Actions → Render and publish thesis** ببینید. اگر فایل‌ها قبلاً ارسال شده‌اند، همان گردش‌کار را با **Run workflow** روی شاخهٔ `main` اجرا کنید. نشانی سایت در مرحلهٔ `deploy` و بخش Pages نمایش داده می‌شود. [راهنمای تنظیم منبع انتشار GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
