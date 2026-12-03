@@ -34,15 +34,16 @@ This work package covers the full score calculation, from demand and service dat
 - Walking speeds will be assumed from published research using each persona's mean age and other relevant characteristics.
 
 ### Remaining
-- Obtain neighborhood or statistical-block population data and incorporate population-based demand into the calculation.
+- Verify the older official neighborhood population dataset identified by the researcher. Record source, reference year, join keys and boundary alignment. Use it where required by the selected model or the equity analysis.
 - Once the questionnaire responses are added, define and document a reproducible procedure for deriving and interpreting personas from them.
 - Determine and document the response-to-weight procedure and calculate and validate service-importance weights for each persona (including AHP consistency checks if AHP is used).
-- Select and cite the studies used to assign walking speeds. Document which characteristics inform each assignment and record the assumed values.
+- Use the [walking-speed evidence and methods note](WALKING_SPEED_EVIDENCE.md) and the [reviewed papers](LITERATURE_REVIEW_SUMMARY.md#walking-speed-evidence-for-tehran-personas). Once persona profiles are available, match reference and sensitivity speeds to the observed age and mobility characteristics; document the rationale and test a common-speed comparison.
 - Apply persona-specific weights to the index and walking speeds to the 15-minute network catchments. The current pipeline uses one provisional weight set and a 1,200 m baseline catchment.
 - Decide which outputs to report, including how to present persona-specific results and whether to report an aggregate index.
 - Validate that the implemented OSM-tag-to-questionnaire-category mapping matches the study's predefined categories.
 - Align the OSM query and the classifier. The classifier accepts healthcare-only and railway-only tags omitted from the query, and its broad railway-station rule can assign a non-metro station to the metro category.
-- Check consistent treatment of point and polygon features, capacity values, and missing or poorly tagged facilities.
+- Compare proximity and cumulative-opportunity measures, with and without distance decay, against 2SFCA. Record what each measure captures, the data it requires, and which equity claims it supports.
+- If capacity-based analysis is retained, document direct measures, possible proxies and missing data by service. Review whether published, service-specific evidence supports any proposed conversion from area to capacity. Review population estimation from area separately if official counts require spatial redistribution or supplementation.
 - Validate finite, positive input populations and capacities before scoring. Document and log when default area or inferred hospital capacity is used.
 - Correct and validate spatial calculations that require a projected CRS, including neighborhood demand-point/centroid generation.
 - Run a pilot on a subset of neighborhoods, keeping nearby demand that competes for facilities in the first 2SFCA step. Inspect intermediate values and output ranges before a full Tehran calculation.
@@ -98,8 +99,8 @@ This work package covers the full score calculation, from demand and service dat
 
 ## 6. Priority sequence
 
-1. Connect population data. Once the questionnaire responses are added, derive the personas and implement persona-specific service weights and walking speeds.
-2. Validate the implemented category mapping and spatial processing, then pilot and validate score calculations.
-3. Run the full calculation and sensitivity analyses.
-4. Conduct spatial-equity analysis and interpret the results.
-5. Finalize the literature review, thesis chapters, references, and reproducible deliverables.
+1. Review walking-speed evidence for use with questionnaire-derived personas. This review can proceed before the questionnaire data are added.
+2. Compare 2SFCA with network-based alternatives using existing and new studies. Verify the official population dataset and screen capacity evidence to determine which comparisons are feasible before investing in capacity estimates.
+3. Once the questionnaire responses are added, derive personas, service weights and representative speeds. Validate the chosen pipeline, its category mapping and its spatial processing in a pilot.
+4. Run the full calculation, sensitivity and spatial-equity analyses.
+5. Finalize the thesis chapters, references and reproducible deliverables.

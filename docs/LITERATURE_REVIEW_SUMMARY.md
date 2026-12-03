@@ -21,12 +21,25 @@ Each paper has a **Thesis relevance** rating, a specific use in the Tehran study
 |---|---|---|
 | Concept and service categories | Moreno et al. (2021), §3.19 | Frame the 15-minute city and organize everyday services. |
 | Supply, demand, and competition | Luo & Wang (2003), §3.17 | Cite the two-step accessibility method underlying the model. |
-| Walking speed | Plaza-Herrera & Mercadé-Aloy (2025), §2, paper 1 | Examine age-specific walking speeds as candidate evidence for assumptions by persona. |
+| Walking speed | Shirani et al. (2024), §3.30; Shafabakhsh et al. (2013), evidence table below; Plaza-Herrera & Mercadé-Aloy (2025), §2, paper 1; Liu et al. (2026), §3.21 | Use field observations from Tehran for sample-specific reference speeds and the network studies for age-specific catchments and a common-speed sensitivity test. |
 | Persona design and mobility barriers | Pirinen (2022), §3.16 | Inform how the survey-derived personas and their mobility barriers are documented. |
 | Demographic weighting and spatial patterns | Mañago et al. (2025), §2, paper 3 | Compare demographic weighting, reporting options, and spatial clustering. |
 | Spatial inequality | European pedestrian accessibility comparison, §3.9 | Compare how inequality in 15-minute access is measured and reported. |
 
 The initial ratings are based on the existing paper summaries and the current research design. Revisit them when a full-text check, a new paper, or a change in scope affects their usefulness. The shortlist identifies where to start reading. Specific parameters for Tehran still need evidence for their intended use.
+
+### Walking speed evidence for Tehran personas
+
+The [walking-speed evidence and methods note](WALKING_SPEED_EVIDENCE.md) integrates these references with the additional full-text reviews (§§3.20–3.30) and specifies how to select and test persona speeds.
+
+These are candidate references for parameter selection. The personas will first be derived from the questionnaire, and speed selection will then account for mean age and other relevant characteristics available for each group.
+
+| Thesis relevance | Study and setting | Values and use in Tehran |
+|---|---|---|
+| **Core** | Shirani et al. (2024), video observations at two busy Tehran pedestrian corridors in 2019 | In normal weather, the aggregate mean was 1.09 m/s and the 15th percentile was 0.79 m/s, equivalent to 981 m and 711 m in 15 minutes under constant speed. Use as local comparison scenarios. Table 3 gives significance tests by age and weight strata without reporting stratum-specific mean speeds. [§§3.1, 4 and Figure 3](../papers/10.22119_ijte.2024.469042.1670.pdf#page=8) |
+| **Core** | Shafabakhsh et al. (2013), field observations in six Tehran districts in 2011 for a sidewalk simulation study | Mean speeds of 0.98 m/s for older women and 1.03 m/s for older men, equivalent to 882 m and 927 m in 15 minutes at constant speed. Use as a local reference for matching older personas. The observation year, site selection and focus on observed pedestrians limit transfer to all older residents. [Full text](https://hrcak.srce.hr/en/file/164458) |
+| **Core** | Plaza-Herrera & Mercadé-Aloy (2025), Barcelona, Table 3 and §2.4 | Model assumptions of 4.0 km/h up to age 14, 5.0 for ages 15–30, 4.5 for ages 31–64 and 2.7 for ages 65+. These correspond to 1,000, 1,250, 1,125 and 675 m in 15 minutes. The older-adult value was chosen near a low percentile of prior studies. Use as a precedent for age-specific catchments and a candidate conservative scenario. [Article](https://doi.org/10.1016/j.cities.2025.106091) |
+| **High** | Murtagh et al. (2021), meta-analysis of outdoor walking in apparently healthy adults | Mean usual outdoor speed of 1.31 m/s, equivalent to 1,179 m in 15 minutes at constant speed. Compare with the current 1,200 m baseline where the persona is reasonably represented by the population studied. The pooled mean does not describe a specific Tehran persona. [Article](https://doi.org/10.1007/s40279-020-01351-3) |
 
 ---
 
@@ -386,6 +399,88 @@ File: `smartcities-04-00006.pdf`
 - Findings: The framework describes six everyday functions, covering living, working, commerce, healthcare, education and entertainment. It proposes access by walking or cycling as part of a human-scale urban structure (§5).
 - Relevance to thesis (theory, service classification): The paper grounds the use of everyday urban functions as a starting point for defining Tehran’s survey categories. Service selection, pedestrian speed and MCDA weights require their own local justification. [DOI](https://doi.org/10.3390/smartcities4010006)
 - **Thesis relevance: Core.** Theory and questionnaire design: cite for the 15-minute city concept and six everyday functions, and use the framework to explain Tehran’s service categories. The local operational choices need their own evidence.
+
+---
+
+### 3.20 Outdoor Walking Speeds of Apparently Healthy Adults — Murtagh et al. (2021)
+File: `s40279-020-01351-3.pdf`
+
+- **Question and method.** This systematic review and random-effects meta-analysis distinguishes outdoor pace instructions and describes speed, cadence and exercise intensity. Four databases were searched through March 2019. It includes 35 studies and 14,015 ambulatory, community-dwelling, apparently healthy adults across multiple outdoor settings and protocols.
+- **Findings.** Pooled speeds for slow, usual, medium, fast and maximal conditions were 0.82, 1.31, 1.47, 1.72 and 1.62 m/s, respectively. These categories pool different study groups; the ordering of fast and maximal averages cannot be read as a within-person ordering. The usual category used 111 study groups and 13,609 participants, with a 95% confidence interval for the mean of 1.27–1.35 m/s and `I² = 99.30%`. Slow walking was represented by nine groups and 201 participants (§3.2; Table 3, p. 135).
+- **Thesis relevance: High.** Cite as a benchmark for usual outdoor speed in a comparable adult persona (1.31 m/s → 1,179 m in 15 minutes). Heterogeneity, uneven reporting of study populations and different recording conditions limit transfer of the pooled mean. The confidence interval does not measure between-person variation (§4.1). [DOI](https://doi.org/10.1007/s40279-020-01351-3)
+
+### 3.21 Assessing Spatial Equity in Older Adults’ Walking Accessibility to Healthcare Facilities — Liu et al. (2026)
+File: `liu-et-al-2026-assessing-spatial-equity-in-older-adults-walking-accessibility-to-healthcare-facilities-a-case-study-of.pdf`
+
+- **Question and method.** The Shanghai study asks how walking speed, time threshold and facility type affect access and equity for ages 60–69, 70–79 and 80+. It uses populated 100 m grid centroids, a pedestrian network, hospital and pharmacy POIs, Gaussian time decay and thresholds from 5 to 30 minutes. Step 1 uses total-population demand and common-population travel times. Step 2 uses 1.29, 1.20 and 0.96 m/s for the three age groups, based on gait norms cited by the authors. Hospital supply uses relative tier weights and pharmacies receive equal unit supply. The analysis uses population-weighted Gini, local block-constrained permutation, spatial block subsampling and a common-speed counterfactual (pp. 6–10).
+- **Findings.** The 80+ group had the lowest coverage and highest inequality under age-specific assumptions. For the six hospital/pharmacy–threshold combinations compared in Figure 9, the 80+ coverage gap was roughly 5.4–11.6 percentage points for hospitals and 6.4–8.3 for pharmacies. Assigning all groups 1.29 m/s reduced the gap to around zero or slightly reversed it (pp. 15–16).
+- **Thesis relevance: Core.** Use the common-speed counterfactual to test the contribution of the speed parameter and the two-step setup as one example of shared competition if 2SFCA is retained. The weights and speeds are study inputs. Normative source populations, gridded population and the simplified pedestrian network constrain transfer of the numerical values (pp. 17–18). [DOI](https://doi.org/10.1177/27541231261504109)
+
+### 3.22 Pedestrian Walking Speed Analysis — Giannoulaki and Christoforou (2024)
+File: `sustainability-16-04813.pdf`
+
+- **Question and method.** This systematic review classifies determinants of pedestrian speed into flow characteristics, pedestrian attributes, layout, ambient conditions and behaviour. The authors searched Scopus in May 2022 and retained 96 studies after full-text review. They synthesize observational and experimental results and compare measured effects across settings (§§2–3).
+- **Findings.** Higher pedestrian density generally accompanies lower speed. Age effects commonly follow a rise and subsequent decline, with variation by setting and measurement method. Phone tasks and walking in groups often slow people down. The evidence on carrying baggage is context-dependent; observation site, protocol and environmental conditions contribute to variability (Tables 1, 3, 4 and 6; §4).
+- **Thesis relevance: High.** Use the review to identify relevant questionnaire attributes, contextual limitations and study designs when selecting evidence. Its clinical and disability exclusions, single database and cross-setting heterogeneity restrict use as a universal correction table. [DOI](https://doi.org/10.3390/su16114813)
+
+### 3.23 Mapping Perceived and Actual Walking Speed During Overground Locomotion — De Bartolo et al. (2026)
+File: `s00426-026-02424-0.pdf`
+
+- **Question and method.** Fifty-four apparently healthy adults completed two short overground experiments with inertial sensors and a 0–100 self-rating after each trial. The first experiment instructed slow, comfortable and fast walking. In the second, participants produced a self-defined five-level continuum. The analysis retained 756 trial observations and used mixed-effects models for repeated trials.
+- **Findings.** Perceived and measured speeds increased in order within both experiments and were strongly associated. Across protocols, the self-defined intermediate speed was 0.175 m/s faster on average than instructed comfortable walking. Self-defined slow was 0.243 m/s faster than instructed slow, and self-defined fast was 0.321 m/s slower than instructed fast (Figure 3, p. 10).
+- **Thesis relevance: High.** Use to interpret subjective pace labels in the questionnaire, if available, and to document the wording and test conditions of reference studies. The convenience sample skewed young, walked a short course during one session and provides no normative conversion from survey labels to sustained outdoor speed (p. 16). [DOI](https://doi.org/10.1007/s00426-026-02424-0)
+
+### 3.24 Walking Capacity and Daily Movement Behaviours After Ischemic Stroke — Ezeugwa et al. (2027 issue; ©2026)
+File: `Physiotherapy Res Intl - 2026 - Ezeugwa - Walking Capacity and Daily Movement Behaviours After Ischemic Stroke  A Potential.pdf`
+
+- **Question and method.** The Canadian cross-sectional study compares 19 acute and 25 subacute ambulatory adults with ischemic stroke. It combines 24-hour activPAL monitoring, a six-minute walk, a timed up-and-go test and a 10 m usual-pace walk with the central 6 m timed across three trials (§§2.1–2.5).
+- **Findings.** Mean short-test speed was 0.71 m/s (SD 0.28) in the acute and 0.89 m/s (SD 0.24) in the subacute group (`p = .03`). Six-minute walking distance and measured daily movement behaviours showed no statistically significant between-group differences, and both groups spent about 12 hours a day sedentary. Speed was the only capacity measure associated with daily movement outcomes; after exploratory severity adjustment, the sedentary-time association persisted in both groups (§3; Tables 2–3).
+- **Thesis relevance: Supporting.** Use in limitations to distinguish functional test capacity from movement or access realised in daily life. These are selected ambulatory clinical groups from different care settings. The small cross-sectional sample and exploratory tests limit inference and application to broader personas (p. 7). The PDF is assigned to volume 32 (2027); its filename and copyright refer to 2026. [DOI](https://doi.org/10.1002/pri.70372)
+
+### 3.25 Developmental Trajectory of Gait Speed — Kaul (2025)
+File: `Volume II.pdf`
+
+- **Question and method.** This is the gait-speed contribution on proceedings pp. 202–212 (PDF pp. 218–228), within the 337-page ICEGMICL volume. It reports random-effects pooling for comfortable and maximum gait pace, and polynomial modelling of age patterns. The chapter reports 127 studies, 24,583 participants aged 3–97, and walkways from 3 to 30 m, most commonly 6–10 m (§§2–3).
+- **Findings.** The reported comfortable means rise from 0.83 m/s at ages 3–5 to 1.39 at ages 18–29, then fall to 1.15 at ages 65–74, 1.00 at 75–84 and 0.82 at 85+. The article reports age-related variation and moderate to high between-study heterogeneity (Table 1, pp. 207–209; §3.2).
+- **Thesis relevance: Supporting.** Use as a route to age-stratified literature, especially for children and older groups. The inclusion wording in §2.1 describes healthy adults while the results include children; the supplementary study-level material described in the chapter is not bundled here. Together with short test lengths, this limits using the estimates directly as Tehran route speeds. [Proceedings chapter](../papers/Volume%20II.pdf#page=218)
+
+### 3.26 Spatial Network Analysis of Pedestrian Accessibility to Emergency Assembly Areas — Ozturk and Akgol (2026)
+File: `proceding12-gis.pdf`
+
+- **Question and method.** The Ortahisar, Trabzon case models pedestrian access to the nearest emergency assembly area on an OSM-derived network. It allocates neighborhood population to 18,508 building origins using footprint proportions and compares walking assumptions of 1.2, 1.0 and 0.8 m/s (Tables 1–2; pp. 290–291).
+- **Findings.** Of 288,723 represented residents, 286,905 were assigned to a reachable assembly area without a time limit. Measured as a proportion of all represented residents, 15-minute coverage was 84.38%, 78.68% and 70.24% at the three speeds; 10-minute coverage was 70.24%, 63.34% and 52.12%. Demand allocation among assembly areas was uneven (§6).
+- **Thesis relevance: High.** Use the same-geography scenario design and fixed denominator when reporting how slower movement changes network coverage. The chosen values are assumptions for emergency access, and footprint allocation redistributes known totals within neighborhoods. It offers no direct calibration of routine Tehran walking speed or citywide population totals. [Proceedings paper](../papers/proceding12-gis.pdf)
+
+### 3.27 Spatial Inequalities and Multiservice Deficits in Urban Pedestrian Accessibility — Navarro-García et al. (2026)
+File: `urbansci-10-00675.pdf`
+
+- **Question and method.** The Peru study compares access to education, primary care, food markets and parks in an agglomeration of three cities. For 1,030 unweighted spatial units, it computes nearest-service network distance with edge projection plus approximate access/egress connectors, classifies coverage at 5, 10 and 15 minutes, counts inaccessible service categories and tests spatial clustering. Its primary walking-speed scenario is 5 km/h, with 4 and 6 km/h for sensitivity (§§3.5–3.8).
+- **Findings.** At the primary speed and 15 minutes, coverage was 55.05% for basic education, 27.57% for primary care, 21.07% for parks and 20.10% for food markets. About 68.54% of spatial units missed at least three categories; global Moran’s I was 0.898. At 4 and 6 km/h, primary-care coverage was 22.23% and 34.56% (§4.5, Figure 7). Comparing progressively smaller urban boundaries raised percentages partly by excluding peripheral origins; the resolution comparison used a common footprint.
+- **Thesis relevance: High.** Use its controlled scenario comparisons, transparent denominator and network connections as precedents when auditing sensitivity around the 15-minute cutoff. Its estimated times reflect uniform-speed assumptions and its unweighted units describe spatial coverage. Population coverage and persona-specific speeds in Tehran require corresponding data and assumptions (§6). [DOI](https://doi.org/10.3390/urbansci10110675)
+
+### 3.28 Geospatial Modeling of Healthcare Accessibility in Ethiopia — Engda et al. (2026)
+File: `s12982-026-03139-8.pdf`
+
+- **Question and method.** A nationwide AccessMod analysis models access to 28,290 georeferenced public and private health facilities on 90 m friction grids. It contrasts walking and multimodal travel at 60 and 120 minutes and compares catchment demand with service norms. Model walking speeds vary by land cover from 1 km/h over wetlands to 5 km/h on roads; the primary road assumption is 5 km/h and the paper discusses a lower 3.5–4 km/h range in difficult conditions (Tables 1–2; p. 10).
+- **Findings.** Under walking-only conditions, 29% of people were beyond two hours from government facilities and 19% when private facilities were included. A separate emergency threshold found 51% beyond 60 minutes on foot. The analysis shows geographic variation and discusses seasonal, input-data and mobility constraints (Abstract; §5).
+- **Thesis relevance: Supporting.** Use to document why a route-surface speed model needs locally relevant terrain, network and validation data and how modelled speeds should be reported. National raster travel times at 60/120 minutes and assumed road speeds have limited applicability to Tehran’s 15-minute persona calibration. [DOI](https://doi.org/10.1186/s12982-026-03139-8)
+
+### 3.29 Urban Pedestrian Heat Adaptation for Sustainable Urban Design — Li et al. (2026)
+File: `sustainability-18-11922.pdf`
+
+- **Question and method.** The review organizes 83 studies (80 from the database screen and three added during editorial assessment) by environmental exposure, human thermal state and behavioural response. Studies use field observation, environmental modelling, spatial analyses and simulation (§§2–3).
+- **Findings.** Heat exposure and comfort were studied more systematically than linked individual behaviour. Three studies obtained thermal-state and behaviour-related information from the same participants. One paired video-recorded walking speed with subsequent thermal ratings, and two used self-reported activity. None established that a measured individual thermal state preceded the behavioural decision. The proposed feedback model requires validation (p. 14; §§4.4 and 5).
+- **Thesis relevance: Supporting.** Document heat and shade as conditional influences on walking. This review supplies no transferable correction factor for Tehran’s personas. A heat-sensitive speed scenario would need relevant route-level exposure and paired behavioural evidence. [DOI](https://doi.org/10.3390/su182311922)
+
+---
+
+### 3.30 Evaluation of Factors Affecting Pedestrian Walking Speed in Pedestrianized Areas — Shirani et al. (2024)
+File: `10.22119_ijte.2024.469042.1670.pdf`
+
+- **Question and method.** The authors study how observed speeds in two busy Tehran pedestrian corridors vary with weather and pedestrian characteristics. Video was taken during peak activity periods along the Tajrish Square–Shariati Street route and on Panzdah-e-Khordad Street over three months in 2019. The analysis used 5,805 speed observations, 4,935 in normal weather and 870 in rain. Age and weight categories were assigned from appearance and were unavailable for the rainy-weather comparison. The authors report descriptive statistics and independent-sample comparisons (pp. 1824–1830, Tables 1–5).
+- **Findings.** For all observations in normal weather, mean speed was **1.09 m/s** and the 15th-percentile speed (V15) was **0.79 m/s**. The aggregate rainy-weather values in the abstract were 1.12 and 0.99 m/s, respectively (p. 1821; Figure 3 and discussion, p. 1828). The paper reports no statistically significant umbrella comparison within either sex in Table 5. The site mix differs by weather: 712 of the 870 rain observations came from Panzdah-e-Khordad, as did 2,352 of 4,935 normal-weather observations. These group-level observations do not isolate a causal weather effect.
+- **Evidence limits.** Table 3 compares males and females within apparent age and weight categories. It gives no subgroup speed means or sample sizes and no direct young–middle-aged contrast. The text identifies teenagers as under 20 but gives no usable numeric cutoff between young and middle-aged. Some entries disagree with their significance labels at the stated 5% threshold, for example `p = .061` marked significant for thin middle-aged pedestrians and `p = .000` marked non-significant for thin older pedestrians. The reported `T = 1.312` and `p = .000` for the male rain comparison in Table 4 are also inconsistent under the stated test. Treat these inferential entries cautiously (pp. 1829–1830).
+- **Thesis relevance: Core.** This is a local observational reference for busy urban pedestrian corridors. At constant speed, the normal-weather mean and V15 give **981 m** and **711 m** as comparison scenarios for a 15-minute network analysis. They describe the sampled corridors and observation periods. The paper cannot calibrate separate 18–25 and 30–45 persona speeds, or establish that either group walks faster than the other in Tehran. [Full text](../papers/10.22119_ijte.2024.469042.1670.pdf) · [DOI](https://doi.org/10.22119/ijte.2024.469042.1670)
 
 ---
 

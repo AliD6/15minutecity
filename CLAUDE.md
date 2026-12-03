@@ -46,6 +46,7 @@ thesis-spatial-equity/
 ├── docs/                     # اسناد ارجاعی
 │   ├── CHANGELOG.md           # تغییرات مهم، درخواست‌ها و بررسی‌ها
 │   ├── LITERATURE_REVIEW_SUMMARY.md
+│   ├── WALKING_SPEED_EVIDENCE.md
 │   ├── IMPLEMENTATION_ANALYSIS.md
 │   ├── open_items.md
 │   └── code_artifact.md       # گزارش تاریخی روند توسعه
