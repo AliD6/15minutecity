@@ -1,10 +1,39 @@
 # Implementation Analysis: 15-Minute City Accessibility and Spatial Justice Model
 
-This document reviews the implementation in [src/main.py](../src/main.py) and explains its theoretical basis, the exact literature behind each algorithm, and whether the implementation is scientifically valid according to the resources used in this project.
+## Current assessment: feasibility with OSM and the available Tehran data
 
-See the [implementation review log](CHANGELOG.md#r-014) for the latest code review, synthetic checks, and open questions.
+The index needs pedestrian network edges with lengths, eligible destination locations and categories, origin coordinates, scenario speeds, and service weights. The graph and destinations can come from OSM. Population or facility capacity is needed for separate analyses that use those quantities. The score measures potential access to mapped opportunities from a given origin.
+
+### Verified local inputs
+
+GDAL read 355 point records in WGS84 (EPSG:4326), with 355 distinct coordinate pairs across 22 districts. The supplied layer contains points. Their original source and derivation are unverified. A separate polygon layer is needed for a choropleth or area-based analysis. CODE, ID and ESRI_OID each contain duplicates. Two distinct points in district 2 share the name Marzdaran, CODE 215 and ID 19. Even the pair (REGION, CODE) is duplicated. The code computes a result for each row, so the two records need a documented resolution before a one-to-one neighborhood or population join.
+
+No local OSM network or destination snapshot was found. The pipeline acquires both from OSMnx at run time. The common reference speed, final persona speeds and questionnaire-derived importance weights remain inputs. The existing values can run a provisional scenario.
+
+### Category and routing audit
+
+A static test passed every key/value in the current query through the classifier. At least one searched single-tag match reached each of 26 output categories. This checks category definitions in the code. OSMnx returns the union of tag alternatives by element type and ID. Separate elements can still represent the same actual facility. [OSMnx features API](https://osmnx.readthedocs.io/en/stable/user-reference.html#osmnx.features.features_from_place)
+
+| Services in the current model | What can enter the score | Main interpretation or extraction issue |
+|---|---|---|
+| Q1–Q4: doctor, pharmacy, clinic, hospital | Tagged facilities | Clinic and hospital alternatives under healthcare are accepted in classification but absent from the query. A doctor tag does not establish a general-practice specialty. |
+| Q5, Q6–7, Q8: kindergarten, school, university | Tagged educational sites | Two school questionnaire items are pooled. Campus walking access can depend on the entrance. |
+| Q9–Q13: bakery/greengrocer, supermarket, apparel/appliances, local market, mall | Tagged shops and markets | Keep the questionnaire definition explicit for convenience stores and the market/department-store grouping. Count each establishment once where multiple OSM elements represent it. |
+| Q14–Q17: park, sports, culture and public space | Tagged sites, cafés and pedestrian features | Use a defensible access point for large parks and sports sites. Public-space rules combine cafés and pedestrian features. Counting road segments makes the result sensitive to OSM line segmentation. |
+| Q18–Q22: bus, taxi, metro, terminal and main street | Tagged boarding points, stations, terminals and road segments | Platform-only bus records and metro entrance-only records are ignored. Generic railway stations can be classified as metro if retrieved through another query tag. The airport-terminal alternative is present only in the classifier. Define whether entrances and platforms represent one opportunity. Main roads require a definition of accessible network entry. |
+| Q23–Q27: post/municipality, police/fire, worship, government office and workplace | Tagged facilities or offices and commercial land-use polygons | The current workplace rule pools offices and commercial land-use polygons. A polygon records a land use and yields neither an establishment count nor a job count. [OSM land-use tagging](https://wiki.openstreetmap.org/wiki/Tag:landuse%3Dcommercial) |
+
+The classifier assigns the first matching category. If one feature legitimately represents two services, that rule affects the totals. The graph is clipped to the selected OSM place and uses OSMnx's default largest weakly connected component. Points and centroids are snapped to the nearest node. Travel time omits both connectors between the original locations and the graph. A long snap, a missing component or a city-edge destination can change eligibility around minute 15. A destination entrance or connection policy is particularly relevant to parks, metro stations and campuses. [OSMnx graph API](https://osmnx.readthedocs.io/en/stable/user-reference.html#osmnx.graph.graph_from_place) · [OSM metro tagging](https://wiki.openstreetmap.org/wiki/Metro_Mapping) · [OSM healthcare tagging](https://wiki.openstreetmap.org/wiki/Tag:healthcare%3Dclinic)
+
+### Readiness and interpretation
+
+The local points and OSM data structures support the method. An empirical Tehran run and actual extraction counts by service were not verified in this environment, which lacks OSMnx. A run should report the OSM snapshot date and extent, tag matches, facility-counting rules, snap distances and categories with zero reference. A zero raw count means no eligible mapped opportunity was routed from that point under those choices. A zero-reference category must be interpreted using its raw values and reference status. Normalization by the observed maximum cannot compensate for differences in feature representation between locations. [Request R-038](CHANGELOG.md#r-038)
 
 ---
+
+## Historical review of the previous 2SFCA implementation
+
+The following numbered sections record the earlier review of the capacity-and-population pipeline. See [R-014](CHANGELOG.md#r-014) and [the implementation transition](CHANGELOG.md#r-036).
 
 ## 1. Overall assessment
 

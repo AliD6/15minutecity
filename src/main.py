@@ -1,31 +1,28 @@
-import osmnx as ox
-import networkx as nx
-import geopandas as gpd
-import pandas as pd
+import argparse
+from collections import Counter, defaultdict
+import json
 import logging
-import warnings
 import math
-import os
+from pathlib import Path
 
-# مسیرهای ورودی و خروجی (نسبت به ریشه پروژه؛ اسکریپت از ریشه اجرا شود)
+import geopandas as gpd
+import networkx as nx
+import osmnx as ox
+import pandas as pd
+
+# مسیرها نسبت به ریشهٔ مخزن‌اند.
 INPUT_REGIONS = "data/mahale.shp"
-OUTPUT_DIR = "results"
+OUTPUT_DIR = Path("results")
 OUTPUT_NAME = "tehran_15min_justice_scores"
+PLACE_NAME = "Tehran, Iran"
 
-# غیرفعال کردن هشدارهای هندسی و CRS
-warnings.filterwarnings("ignore")
+FULL_WEIGHT_MINUTES = 5.0
+WALK_LIMIT_MINUTES = 15.0
+LINEAR_ZERO_MINUTES = 20.0
+# سرعت نسخهٔ پایه برای اجرای موقت، تا تعیین سناریوی مشترک مرجع.
+DEFAULT_REFERENCE_SPEED_MPS = 80.0 / 60.0
 
-logging.basicConfig(
-    filename="15min_city_tehran.log",
-    filemode="w",
-    level=logging.INFO,
-    format="%(asctime)s - %(levelname)s - %(message)s"
-)
-
-# =====================================================================
-# ۱. پیکربندی وزن‌ها و سرانه‌های ایده‌آل برای ۲۷ متغیر پرسشنامه
-# =====================================================================
-# این دیکشنری باید با خروجی نهایی مدل MCDA شما (AHP * Likert) جایگزین شود.
+# وزن‌های موقت اجرای پایه تا زمان استخراج وزن‌ها از پرسشنامه.
 # مجموع این وزن‌ها باید ۱.۰ باشد.
 global_weights = {
     "q1_doctor": 0.04, "q2_pharmacy": 0.04, "q3_clinic": 0.04, "q4_hospital": 0.05,
@@ -38,25 +35,6 @@ global_weights = {
     "q26_local_gov": 0.02, "q27_workplace": 0.05
     # (توجه: سوالات 6 و 7 مقاطع تحصیلی در OSM معمولاً با یک تگ school شناخته می‌شوند، لذا در q6_school_edu ادغام شدند)
 }
-
-# مقادیر سرانه ایده‌آل (Capping Thresholds) برای جلوگیری از امتیاز بی‌نهایت.
-# مثال: 0.003 برای بیمارستان یعنی ۳ تخت به ازای هر ۱۰۰۰ نفر ایده‌آل است.
-# برای مواردی که با تعداد (Count) سنجیده می‌شوند، نسبت ۱ مرکز به ازای جمعیت نوشته شده است.
-ideal_ratios = {
-    "q1_doctor": 1/2000, "q2_pharmacy": 1/3000, "q3_clinic": 1/5000, "q4_hospital": 0.003,
-    "q5_kindergarten": 1/1500, "q6_school_edu": 2.0, "q8_university": 1/20000,
-    "q9_local_grocer": 1/1000, "q10_supermarket": 1/2000, "q11_appliance": 1/3000,
-    "q12_local_market": 1/5000, "q13_mall": 1/15000, "q14_park": 9.0, "q15_sports": 1.5,
-    "q16_culture": 1/10000, "q17_public_space": 1/4000, "q18_bus_stop": 1/1000,
-    "q19_taxi": 1/3000, "q20_subway": 1/15000, "q21_terminal": 1/50000, "q22_main_street": 1/500,
-    "q23_post_office": 1/10000, "q24_police_fire": 1/10000, "q25_worship": 1/3000,
-    "q26_local_gov": 1/15000, "q27_workplace": 1/500
-}
-
-# کاربری‌هایی که ظرفیتشان «مساحت (m²)» است؛ سرانه ایده‌آل آن‌ها در ideal_ratios
-# باید برحسب «متر مربع به ازای هر نفر» باشد. بقیه دسته‌ها شمارشی (۱ مرکز به ازای جمعیت) هستند.
-# (مهدکودک، دانشگاه و محل کار شمارشی شدند تا با سرانه‌های 1/1500، 1/20000 و 1/500 هم‌واحد باشند.)
-AREA_BASED_CATEGORIES = ["q14_park", "q6_school_edu", "q15_sports"]
 
 # برچسب فارسی هر دسته برای دیکشنری فیلدهای خروجی
 category_labels = {
@@ -72,22 +50,26 @@ category_labels = {
     "q26_local_gov": "ادارات دولتی", "q27_workplace": "محل کار"
 }
 
-assert abs(sum(global_weights.values()) - 1.0) < 1e-6, "مجموع وزن‌ها باید ۱ باشد"
-assert set(global_weights) == set(ideal_ratios) == set(category_labels), "کلیدهای دیکشنری‌ها یکسان نیستند"
-
-# نام ستون‌ها: نام کامل برای GeoPackage، نام کوتاه (حداکثر ۱۰ کاراکتر) برای Shapefile
+# نام فیلدهای شاخص در GeoPackage و Shapefile.
 INDEX_COL, INDEX_COL_SHORT = "Index_15Min", "IDX15"
+
 
 def score_col(cat):
     return f"score_{cat}"
 
+
 def short_score_col(cat):
-    """مثال: q14_park -> s_q14"""
     return f"s_{cat.split('_')[0]}"
 
-# =====================================================================
-# ۲. توابع کمکی برای استخراج دسته‌بندی و ظرفیت از دیتافریم OSM
-# =====================================================================
+
+def raw_col(cat):
+    return f"raw_{cat}"
+
+
+def short_raw_col(cat):
+    return f"r_{cat.split('_')[0]}"
+
+
 def get_category_from_tags(row):
     """نگاشت تگ‌های OpenStreetMap به ۲۷ متغیر پرسشنامه"""
     amenity = row.get('amenity', '')
@@ -96,88 +78,146 @@ def get_category_from_tags(row):
     highway = row.get('highway', '')
     station = row.get('station', '')
     office = row.get('office', '')
-    
+
     # 1-4. Healthcare
     if amenity in ['doctors']: return "q1_doctor"
     if amenity == 'pharmacy': return "q2_pharmacy"
     if amenity == 'clinic' or row.get('healthcare') == 'clinic': return "q3_clinic"
     if amenity == 'hospital' or row.get('healthcare') == 'hospital': return "q4_hospital"
-    
+
     # 5-8. Education
     if amenity == 'kindergarten': return "q5_kindergarten"
     if amenity == 'school': return "q6_school_edu"
     if amenity in ['university', 'college']: return "q8_university"
-    
+
     # 9-13. Commercial
     if shop in ['bakery', 'greengrocer']: return "q9_local_grocer"
     if shop in ['supermarket', 'convenience']: return "q10_supermarket"
     if shop in ['clothes', 'appliance']: return "q11_appliance"
     if amenity == 'marketplace' or shop == 'department_store': return "q12_local_market"
     if shop == 'mall': return "q13_mall"
-    
+
     # 14-17. Leisure & Public
     if leisure == 'park': return "q14_park"
     if leisure in ['sports_centre', 'pitch']: return "q15_sports"
     if amenity in ['library', 'cinema', 'arts_centre', 'theatre']: return "q16_culture"
     if amenity == 'cafe' or highway == 'pedestrian': return "q17_public_space"
-    
+
     # 18-22. Transit
     if highway == 'bus_stop': return "q18_bus_stop"
     if amenity == 'taxi': return "q19_taxi"
     if station == 'subway' or row.get('railway') == 'station': return "q20_subway"
     if amenity == 'bus_station' or row.get('aeroway') == 'terminal': return "q21_terminal"
     if highway in ['primary', 'secondary']: return "q22_main_street"
-    
+
     # 23-27. Civic & Work
     if amenity in ['post_office', 'townhall']: return "q23_post_office"
     if amenity in ['police', 'fire_station']: return "q24_police_fire"
     if amenity == 'place_of_worship': return "q25_worship"
     if office == 'government': return "q26_local_gov"
     if office == 'company' or row.get('landuse') == 'commercial': return "q27_workplace"
-    
+
     return None
 
-def get_capacity(row, category):
-    """محاسبه ظرفیت هر کاربری (مساحت برای پارک/مدرسه، تعداد برای ایستگاه‌ها)"""
-    area = row.get('area_sqm', 100.0)
-    if pd.isna(area) or area == 0: area = 100.0
-        
-    # کاربری‌هایی که مساحت محور هستند (سرانه ایده‌آل برحسب m² به ازای هر نفر)
-    if category in AREA_BASED_CATEGORIES:
-        return area
-    # بیمارستان (سعی در دریافت تعداد تخت، در غیر اینصورت تخمین از مساحت)
-    elif category == "q4_hospital":
-        beds = row.get('beds')
-        if pd.notna(beds):
-            try: return float(beds)
-            except: pass
-        return area * 0.02
-    # کاربری‌هایی که شمارش و حضورشان مهم‌تر از مساحت فیزیکی آن‌هاست
-    else:
+
+def walking_weight(minutes):
+    """وزن فرصت بر اساس زمان شبکه‌ای، شامل خود دقیقهٔ ۱۵."""
+    if minutes > WALK_LIMIT_MINUTES:
+        return 0.0
+    if minutes <= FULL_WEIGHT_MINUTES:
         return 1.0
+    return (LINEAR_ZERO_MINUTES - minutes) / (LINEAR_ZERO_MINUTES - FULL_WEIGHT_MINUTES)
 
-# =====================================================================
-# ۳. فرآیند اصلی محاسبه
-# =====================================================================
-def main():
-    # الف) بارگذاری محلات
-    logging.info("Loading Neighborhoods (Regions)...")
+
+def walking_opportunities(graph, origin, opportunities_by_node, speed_mps, reference_speed_mps):
+    """جمع فرصت‌های تنزل‌دار هر دسته در سناریوی اجرا و مرجع."""
+    scenario_limit = speed_mps * 60 * WALK_LIMIT_MINUTES
+    reference_limit = reference_speed_mps * 60 * WALK_LIMIT_MINUTES
+    distances = nx.single_source_dijkstra_path_length(
+        graph, origin, cutoff=max(scenario_limit, reference_limit), weight="length"
+    )
+    raw = dict.fromkeys(category_labels, 0.0)
+    reference_raw = dict.fromkeys(category_labels, 0.0)
+    for node, distance in distances.items():
+        categories = opportunities_by_node.get(node)
+        if not categories:
+            continue
+        # نسبت به حد مسافت، فاصلهٔ دقیق روی مرز را به خود دقیقهٔ ۱۵ نگاشت می‌کند.
+        score = walking_weight(distance / scenario_limit * WALK_LIMIT_MINUTES)
+        reference_score = walking_weight(distance / reference_limit * WALK_LIMIT_MINUTES)
+        for category, count in categories.items():
+            raw[category] += count * score
+            reference_raw[category] += count * reference_score
+    return raw, reference_raw
+
+
+def normalize_opportunities(raw, reference):
+    """مرجع صفر با هشدار در گزارش مرجع مشخص می‌شود و سهم دسته صفر است."""
+    return min(raw / reference, 1.0) if reference > 0 else 0.0
+
+
+def load_weights(path):
+    if path is None:
+        weights = global_weights
+    else:
+        with path.open(encoding="utf-8-sig") as file:
+            weights = json.load(file)
+
+    if not isinstance(weights, dict) or set(weights) != set(category_labels):
+        raise ValueError("فایل وزن‌ها باید یک شیء JSON با دقیقاً ۲۶ کلید دستهٔ خدمت باشد.")
+    if any(isinstance(w, bool) or not isinstance(w, (int, float))
+           or not math.isfinite(w) or w < 0 for w in weights.values()):
+        raise ValueError("وزن‌ها باید عددی، متناهی و نامنفی باشند.")
+    if not math.isclose(sum(weights.values()), 1.0, rel_tol=0, abs_tol=1e-6):
+        raise ValueError("مجموع وزن‌ها باید یک باشد.")
+    return weights
+
+
+def walking_speed(value):
+    speed = float(value)
+    if speed <= 0 or not math.isfinite(speed * 60 * WALK_LIMIT_MINUTES):
+        raise argparse.ArgumentTypeError("سرعت باید بر حسب متر بر ثانیه، مثبت و متناهی باشد.")
+    return speed
+
+
+def network_centroids(features, graph):
+    """محاسبهٔ مرکز هندسی در CRS متریک و بازگرداندن آن به CRS گراف."""
+    centroids = features.to_crs(features.estimate_utm_crs()).geometry.centroid
+    return centroids.to_crs(graph.graph["crs"])
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description="محاسبهٔ دسترسی ۱۵ دقیقه‌ای محلات تهران")
+    parser.add_argument("--reference-speed-mps", type=walking_speed, default=DEFAULT_REFERENCE_SPEED_MPS)
+    parser.add_argument("--speed-mps", type=walking_speed, help="سرعت سناریو بر حسب متر بر ثانیه")
+    parser.add_argument("--weights-json", type=Path, help="فایل JSON شامل وزن ۲۶ دستهٔ خدمت")
+    parser.add_argument("--output-dir", type=Path, default=OUTPUT_DIR)
+    args = parser.parse_args(argv)
+    try:
+        weights = load_weights(args.weights_json)
+    except (OSError, ValueError) as error:
+        parser.error(str(error))
+    speed_mps = args.reference_speed_mps if args.speed_mps is None else args.speed_mps
+
+    args.output_dir.mkdir(parents=True, exist_ok=True)
+    logging.basicConfig(
+        filename=args.output_dir / "15min_city_tehran.log",
+        filemode="w",
+        level=logging.INFO,
+        format="%(asctime)s - %(levelname)s - %(message)s",
+    )
+    logging.info("سرعت سناریو: %.6f و سرعت مرجع: %.6f متر بر ثانیه", speed_mps, args.reference_speed_mps)
+    if args.weights_json is None:
+        logging.warning("وزن‌های موقت نسخهٔ پایه استفاده می‌شوند.")
+    if args.reference_speed_mps == DEFAULT_REFERENCE_SPEED_MPS:
+        logging.info("سرعت مرجع برابر مقدار موقت نسخهٔ پایه است.")
+
     regions = gpd.read_file(INPUT_REGIONS)
-    
-    # اطمینان از وجود ستون جمعیت (اگر در شیپ‌فایل شما نام دیگری دارد، اینجا اصلاح کنید)
-    if "population" not in regions.columns:
-        logging.warning("Population column missing. Using mock data of 5000 per region.")
-        regions["population"] = 5000
+    if regions.empty:
+        raise ValueError("لایهٔ محلات خالی است.")
 
-    regions["lon"] = regions.geometry.centroid.x
-    regions["lat"] = regions.geometry.centroid.y
-
-    # ب) دانلود شبکه معابر پیاده
-    place_name = "Tehran, Iran"
-    logging.info(f"Downloading street network for {place_name}...")
-    G = ox.graph_from_place(place_name, network_type='walk')
-    
-    # پ) دانلود POIهای مرتبط با ۲۷ متغیر (برای جلوگیری از دانلود بی‌رویه، تگ‌ها محدود شده‌اند)
+    logging.info("دریافت شبکهٔ پیاده و خدمات تهران")
+    graph = ox.graph_from_place(PLACE_NAME, network_type="walk")
     osm_tags = {
         "amenity": ["doctors", "clinic", "pharmacy", "hospital", "kindergarten", "school", "university", "college", "marketplace", "library", "cinema", "arts_centre", "theatre", "cafe", "taxi", "bus_station", "post_office", "townhall", "police", "fire_station", "place_of_worship"],
         "shop": ["bakery", "greengrocer", "supermarket", "convenience", "clothes", "appliance", "mall", "department_store"],
@@ -187,130 +227,79 @@ def main():
         "office": ["government", "company"],
         "landuse": ["commercial"]
     }
-    
-    logging.info("Downloading POIs from OpenStreetMap...")
-    data = ox.features_from_place(place_name, osm_tags)
-    
-    # محاسبه مساحت به متر مربع
-    data_proj = data.to_crs(data.estimate_utm_crs())
-    data["area_sqm"] = data_proj.geometry.area
-    
-    data["geometry_point"] = data.geometry.apply(
-        lambda geom: geom if geom.geom_type == "Point" else geom.centroid
-    )
-    data["lon"] = data.geometry_point.x
-    data["lat"] = data.geometry_point.y
-    data = data.set_geometry("geometry_point")
+    data = ox.features_from_place(PLACE_NAME, osm_tags)
+    data = data.loc[data.geometry.notna() & ~data.geometry.is_empty].copy()
+    if not data.empty:
+        data["category"] = data.apply(get_category_from_tags, axis=1)
+        data = data.loc[data["category"].notna()]
+    opportunities_by_node = defaultdict(Counter)
+    if not data.empty:
+        poi_points = network_centroids(data, graph)
+        poi_nodes = ox.distance.nearest_nodes(graph, X=poi_points.x.to_numpy(), Y=poi_points.y.to_numpy())
+        for node, category in zip(poi_nodes, data["category"]):
+            opportunities_by_node[node][category] += 1
 
-    # ت) تخصیص دسته‌بندی، استخراج گره‌ها و ظرفیت
-    logging.info("Categorizing POIs and mapping to network...")
-    poi_info = {}
-    poi_id_counter = 0
-    
-    for idx, row in data.iterrows():
-        cat = get_category_from_tags(row)
-        if cat and cat in global_weights:
-            node = ox.distance.nearest_nodes(G, X=row["lon"], Y=row["lat"])
-            poi_info[poi_id_counter] = {
-                "category": cat,
-                "node": node,
-                "capacity": get_capacity(row, cat)
-            }
-            poi_id_counter += 1
+    logging.info("مسیریابی محلات و محاسبهٔ فرصت‌های تنزل‌دار")
+    origin_points = network_centroids(regions, graph)
+    origins = ox.distance.nearest_nodes(graph, X=origin_points.x.to_numpy(), Y=origin_points.y.to_numpy())
+    rows, reference_rows = zip(*(
+        walking_opportunities(graph, origin, opportunities_by_node, speed_mps, args.reference_speed_mps)
+        for origin in origins
+    ))
+    raw = pd.DataFrame(rows, index=regions.index)
+    reference_raw = pd.DataFrame(reference_rows, index=regions.index)
+    maxima = reference_raw.max()
 
-    # ث) تنظیمات الگوریتم و دایکسترا
-    beta = 0.002
-    distance_threshold = 1200 # ۱۵ دقیقه ضربدر ۸۰ متر
-    region_to_pois = {}
-    
-    logging.info("Step 1/3: Running Network Routing (Dijkstra) for all regions...")
-    for idx, row in regions.iterrows():
-        ref_node = ox.distance.nearest_nodes(G, X=row["lon"], Y=row["lat"])
-        accessible_nodes = nx.single_source_dijkstra_path_length(
-            G, ref_node, cutoff=distance_threshold, weight='length'
-        )
-        
-        region_to_pois[idx] = {}
-        for pid, info in poi_info.items():
-            if info["node"] in accessible_nodes:
-                region_to_pois[idx][pid] = accessible_nodes[info["node"]]
+    fields = []
+    reference_report = []
+    index_scores = pd.Series(0.0, index=regions.index)
+    for category, label in category_labels.items():
+        maximum = maxima[category]
+        if maximum == 0:
+            logging.warning("مرجع مثبت برای دستهٔ %s وجود ندارد؛ امتیاز نرمال‌شده صفر ثبت شد.", category)
+        reference_codes = ""
+        if maximum > 0:
+            winners = reference_raw[category].eq(maximum)
+            reference_codes = "|".join(regions.loc[winners, "CODE"].astype(str))
+        reference_report.append({
+            "category": category,
+            "reference_max": maximum,
+            "reference_available": maximum > 0,
+            "reference_neighborhood_codes": reference_codes,
+            "reference_speed_mps": args.reference_speed_mps,
+            "scenario_speed_mps": speed_mps,
+            "importance_weight": weights[category],
+        })
 
-    # ج) گام اول 2SFCA: محاسبه ارزش سرانه هر امکانات با توجه به رقابت جمعیتی
-    logging.info("Step 2/3: Calculating 2SFCA Supply/Demand Ratios...")
-    poi_supply_ratios = {}
-    for pid, info in poi_info.items():
-        potential_demand = 0.0
-        for idx, row in regions.iterrows():
-            if pid in region_to_pois[idx]:
-                dist = region_to_pois[idx][pid]
-                potential_demand += row["population"] * math.exp(-beta * dist)
-                
-        poi_supply_ratios[pid] = (info["capacity"] / potential_demand) if potential_demand > 0 else 0.0
+        scores = raw[category].map(lambda value, maximum=maximum: normalize_opportunities(value, maximum))
+        regions[raw_col(category)] = raw[category]
+        regions[score_col(category)] = (scores * 100).round(2)
+        index_scores += weights[category] * scores
+        fields.extend([
+            {"short_name": short_raw_col(category), "full_name": raw_col(category),
+             "description": f"جمع خام فرصت‌های تنزل‌دار: {label}"},
+            {"short_name": short_score_col(category), "full_name": score_col(category),
+             "description": f"امتیاز دسترسی ۰ تا ۱۰۰ نسبت به بیشینهٔ تهران: {label}"},
+        ])
 
-    # چ) گام دوم 2SFCA، اعمال سقف اشباع و محاسبه شاخص کلان
-    logging.info("Step 3/3: Computing Capped Scores and 15-Min City Index...")
-    
-    for idx, row in regions.iterrows():
-        # جمع‌آوری امتیاز سرانه خام برای هر ۲۷ متغیر در این محله
-        raw_scores = {cat: 0.0 for cat in global_weights.keys()}
-        
-        for pid, dist in region_to_pois[idx].items():
-            cat = poi_info[pid]["category"]
-            raw_scores[cat] += poi_supply_ratios[pid] * math.exp(-beta * dist)
-
-        total_weighted_index = 0.0
-        
-        for cat in global_weights.keys():
-            raw_ratio = raw_scores[cat]
-            ideal = ideal_ratios[cat]
-            
-            # نرمال‌سازی با سقف اشباع (عدد بین ۰ و ۱)
-            capped_ratio = min(raw_ratio / ideal, 1.0)
-            
-            # ذخیره امتیاز این دسترسی (از ۰ تا ۱۰۰) در دیتافریم برای تحلیل‌های جزئی
-            regions.at[idx, score_col(cat)] = round(capped_ratio * 100, 2)
-            
-            # ضرب در وزن لیکرت/AHP
-            total_weighted_index += capped_ratio * global_weights[cat]
-
-        # تبدیل شاخص کل به مقیاس ۰ تا ۱۰۰
-        regions.at[idx, INDEX_COL] = round(total_weighted_index * 100, 2)
-
-    # ح) خروجی نهایی
-    logging.info("Saving results...")
-    os.makedirs(OUTPUT_DIR, exist_ok=True)
-
-    # اعتبارسنجی بازه امتیازها پیش از ذخیره
-    score_cols = [score_col(cat) for cat in global_weights]
-    assert regions[score_cols].ge(0).all().all() and regions[score_cols].le(100).all().all()
+    regions[INDEX_COL] = (index_scores * 100).round(2)
+    category_scores = regions[[score_col(cat) for cat in category_labels]]
+    assert category_scores.ge(0).all().all() and category_scores.le(100).all().all()
     assert regions[INDEX_COL].between(0, 100).all()
-    
-    # حذف ستون‌های موقت برای جلوگیری از خطای ذخیره‌سازی شیپ‌فایل
-    columns_to_drop = ['lon', 'lat']
-    regions_out = regions.drop(columns=[c for c in columns_to_drop if c in regions.columns])
+    fields.append({"short_name": INDEX_COL_SHORT, "full_name": INDEX_COL,
+                   "description": "شاخص وزن‌دار شهر ۱۵ دقیقه‌ای (۰ تا ۱۰۰)"})
+    rename_map = {field["full_name"]: field["short_name"] for field in fields}
 
-    # GeoPackage: نام‌های کامل ستون‌ها
-    gpkg_path = os.path.join(OUTPUT_DIR, f"{OUTPUT_NAME}.gpkg")
-    regions_out.to_file(gpkg_path, driver="GPKG", encoding="utf-8")
+    logging.info("ذخیرهٔ خروجی‌های محلات و گزارش مرجع")
+    regions.to_file(args.output_dir / f"{OUTPUT_NAME}.gpkg", driver="GPKG", encoding="utf-8", index=False)
+    regions.rename(columns=rename_map).to_file(
+        args.output_dir / f"{OUTPUT_NAME}.shp", driver="ESRI Shapefile", encoding="utf-8", index=False
+    )
+    pd.DataFrame(fields).to_csv(args.output_dir / "field_dictionary.csv", index=False, encoding="utf-8-sig")
+    pd.DataFrame(reference_report).to_csv(
+        args.output_dir / "category_reference.csv", index=False, encoding="utf-8-sig"
+    )
 
-    # Shapefile: نام فیلد DBF حداکثر ۱۰ کاراکتر است، پس از نام‌های کوتاه استفاده می‌شود
-    rename_map = {score_col(cat): short_score_col(cat) for cat in global_weights}
-    rename_map[INDEX_COL] = INDEX_COL_SHORT
-    shp_path = os.path.join(OUTPUT_DIR, f"{OUTPUT_NAME}.shp")
-    regions_out.rename(columns=rename_map).to_file(shp_path, encoding="utf-8")
-
-    # دیکشنری فیلدها: نگاشت نام کوتاه Shapefile به نام کامل و توضیح فارسی
-    field_rows = [
-        {"short_name": short_score_col(cat), "full_name": score_col(cat),
-         "description": f"امتیاز دسترسی ۰ تا ۱۰۰ به {category_labels[cat]} (بدون وزن)"}
-        for cat in global_weights
-    ]
-    field_rows.append({"short_name": INDEX_COL_SHORT, "full_name": INDEX_COL,
-                       "description": "شاخص کلان شهر ۱۵ دقیقه‌ای ۰ تا ۱۰۰ (وزن‌دار با MCDA)"})
-    dict_path = os.path.join(OUTPUT_DIR, "field_dictionary.csv")
-    pd.DataFrame(field_rows).to_csv(dict_path, index=False, encoding="utf-8-sig")
-
-    logging.info(f"Process Complete! Outputs saved to: {shp_path}, {gpkg_path}, {dict_path}")
 
 if __name__ == "__main__":
     main()

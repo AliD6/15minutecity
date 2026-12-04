@@ -12,6 +12,7 @@ See the [changelog and request log](CHANGELOG.md) for the reviews, decisions, an
 - Papers in `papers/` reviewed and summarized in [the literature review summary](LITERATURE_REVIEW_SUMMARY.md).
 - Implementation analysis documented in [the technical review](IMPLEMENTATION_ANALYSIS.md).
 - Theoretical and methodological foundations for the 15-minute city, accessibility, distance decay, and 2SFCA documented.
+- Compared four network accessibility measures and their data requirements, supported equity claims, and limits. Checked relevant methods against the original papers and revised the summaries. [Method comparison](LITERATURE_REVIEW_SUMMARY.md#method-comparison-for-tehran)
 
 ### Remaining
 - Finalize the core papers to cite in the thesis and distinguish primary sources from background sources.
@@ -23,12 +24,12 @@ See the [changelog and request log](CHANGELOG.md) for the reviews, decisions, an
 
 ## 2. Implement and validate the 15-minute city score
 
-This work package covers the full score calculation, from demand and service data through the category scores and the weighted `Index_15Min`. It is a component of the research, not the whole thesis.
+This work package covers the full score calculation, from walk-network and service data through the category scores and the weighted `Index_15Min`. It is a component of the research, not the whole thesis.
 
 ### Completed
-- Core calculation pipeline implemented in `src/main.py`: walk-network distance, distance decay, 2SFCA-style supply-demand calculation, score capping, weighted aggregation, and output generation.
+- Core calculation pipeline implemented in `src/main.py`: walk-network time, piecewise decayed opportunities, normalization against a common Tehran maximum per category, scenario speeds and weights, and export of scores and references.
 - OSM category mapping and network-node assignment implemented.
-- Capacity and geometry processing logic established.
+- Supplied origin points and destination centroids calculated in a projected CRS are snapped to network nodes.
 - Questionnaire responses collected and held by the researcher. They will be added to the repository in a later phase.
 - Research design specifies that personas are derived from questionnaire responses and differ in service-importance weights and walking speeds.
 - Walking speeds will be assumed from published research using each persona's mean age and other relevant characteristics.
@@ -38,16 +39,26 @@ This work package covers the full score calculation, from demand and service dat
 - Once the questionnaire responses are added, define and document a reproducible procedure for deriving and interpreting personas from them.
 - Determine and document the response-to-weight procedure and calculate and validate service-importance weights for each persona (including AHP consistency checks if AHP is used).
 - Use the [walking-speed evidence and methods note](WALKING_SPEED_EVIDENCE.md) and the [reviewed papers](LITERATURE_REVIEW_SUMMARY.md#walking-speed-evidence-for-tehran-personas). Once persona profiles are available, match reference and sensitivity speeds to the observed age and mobility characteristics; document the rationale and test a common-speed comparison.
-- Apply persona-specific weights to the index and walking speeds to the 15-minute network catchments. The current pipeline uses one provisional weight set and a 1,200 m baseline catchment.
+- Supply the final persona-specific weights and walking speeds when survey analysis is available. The command-line entry point accepts them, with provisional baseline inputs for standalone execution.
 - Decide which outputs to report, including how to present persona-specific results and whether to report an aggregate index.
-- Validate that the implemented OSM-tag-to-questionnaire-category mapping matches the study's predefined categories.
-- Align the OSM query and the classifier. The classifier accepts healthcare-only and railway-only tags omitted from the query, and its broad railway-station rule can assign a non-metro station to the metro category.
-- Compare proximity and cumulative-opportunity measures, with and without distance decay, against 2SFCA. Record what each measure captures, the data it requires, and which equity claims it supports.
+- Select the permanent common reference speed. The code computes each category maximum over Tehran neighborhoods and reports the reference locations and zero maxima.
+- Assess sensitivity of the implemented time decay to the weight discontinuity after minute 15. Check whether the questionnaire measured acceptable walking time by service before interpreting decay as a behavioral estimate.
+### OSM inputs and routing issues to resolve
+
+Use the [feasibility and mapping audit](IMPLEMENTATION_ANALYSIS.md#current-assessment-feasibility-with-osm-and-the-available-tehran-data) as the starting point.
+
+- **Neighborhood origins and identifiers.** Confirm the intended treatment of the two Marzdaran points in district 2 (CODE 215, ID 19) before reporting one record per neighborhood. Document origin provenance and establish a unique join key. Obtain compatible polygon boundaries for choropleth mapping or joining neighborhood populations.
+- **Tag extraction and classification.** Match the query to the accepted tags for clinics, hospitals, stations and terminals and test that each relevant alternative actually reaches the correct category. Distinguish metro from other rail stations and decide how eligible bus platforms and metro entrances are represented. Check whether first-match classification is appropriate when one feature represents several services.
+- **Unit of opportunity.** Define the counting unit for each service. Deduplicate different OSM representations of the same facility while retaining distinct facilities that snap to the same network node. Resolve Q17 (public space versus cafés and pedestrian features), Q22 (access to a main street versus the number of line segments) and Q27 (mapped workplaces versus commercial land use or jobs).
+- **Pedestrian entry and network connection.** Define how to use entrances for large parks, campuses, hospitals and metro stations. Decide how to measure origin and destination connectors and handle long snaps or disconnected components. Check how the selected extraction extent affects routes and destinations near the city boundary. Record cases that move across the 15-minute threshold under these choices.
+- **Tehran outputs and interpretation.** Record the OSM snapshot date and extraction extent and inspect category counts, raw scores, reference maxima and their locations. Distinguish a raw zero at an origin from an unavailable city reference. Check the categories and neighborhoods setting the reference maxima for effects of classification, counting and routing rules. Interpret results as potential access to mapped opportunities. A comprehensive audit of OSM coverage is outside the research scope.
+
+### Full run and complementary analyses
+
 - If capacity-based analysis is retained, document direct measures, possible proxies and missing data by service. Review whether published, service-specific evidence supports any proposed conversion from area to capacity. Review population estimation from area separately if official counts require spatial redistribution or supplementation.
-- Validate finite, positive input populations and capacities before scoring. Document and log when default area or inferred hospital capacity is used.
-- Correct and validate spatial calculations that require a projected CRS, including neighborhood demand-point/centroid generation.
-- Run a pilot on a subset of neighborhoods, keeping nearby demand that competes for facilities in the first 2SFCA step. Inspect intermediate values and output ranges before a full Tehran calculation.
-- Run sensitivity analysis for the distance-decay parameter and access threshold; assess weight sensitivity after the MCDA weight workflow is implemented.
+- For a complementary 2SFCA analysis, validate population and supply inputs and document any proxies.
+- Run a full Tehran calculation using the selected common reference and check raw category values, maxima, zero-reference categories, and output layers.
+- Compare the current cutoff with the alternative that reaches zero at minute 15. Assess sensitivity to walking speeds and weights once the persona parameters are available.
 - Check whether `score_q*` columns and `Index_15Min` are within expected ranges and scientifically plausible.
 - Finalize a reproducible end-to-end workflow and ensure outputs can be regenerated from documented inputs and parameters.
 
@@ -76,7 +87,7 @@ This work package covers the full score calculation, from demand and service dat
 
 ### Remaining
 - Write the literature review and methodology chapters in polished academic prose.
-- Explain the methodological rationale for combining 2SFCA, distance decay, capping, and questionnaire-derived weights.
+- Explain the design rationale for time decay, the Tehran maximum per category, and questionnaire-derived weights. Present capacity per person as a complementary analysis if defensible inputs become available.
 - Document assumptions, limitations, data sources, and known data weaknesses.
 - Write the results, discussion, and conclusion based only on reproducible analyses.
 - Develop evidence-based planning and policy recommendations from the findings.
@@ -99,8 +110,8 @@ This work package covers the full score calculation, from demand and service dat
 
 ## 6. Priority sequence
 
-1. Review walking-speed evidence for use with questionnaire-derived personas. This review can proceed before the questionnaire data are added.
-2. Compare 2SFCA with network-based alternatives using existing and new studies. Verify the official population dataset and screen capacity evidence to determine which comparisons are feasible before investing in capacity estimates.
-3. Once the questionnaire responses are added, derive personas, service weights and representative speeds. Validate the chosen pipeline, its category mapping and its spatial processing in a pilot.
-4. Run the full calculation, sensitivity and spatial-equity analyses.
-5. Finalize the thesis chapters, references and reproducible deliverables.
+1. Address the [OSM input and routing issues](#osm-inputs-and-routing-issues-to-resolve). Resolve neighborhood identifiers, align tag extraction and classification, and settle the counting and network-entry rules.
+2. Set the common reference speed and supply each persona's speed and weights once the survey-derived parameters are available. See the [walking-speed evidence](WALKING_SPEED_EVIDENCE.md) and [execution guide](../CLAUDE.md#۳-اجرای-مدل-فرصتهای-تنزلدار).
+3. Run the decayed-opportunities index across the Tehran origins. Check the reference maxima, zero-reference categories, layer exports and sensitivity of scores and ranks.
+4. Screen official population for resident-weighted results and decide which services, if any, have defensible inputs for a complementary 2SFCA analysis.
+5. Finalize the spatial-equity analyses, thesis chapters, references and reproducible deliverables.
