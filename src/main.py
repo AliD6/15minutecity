@@ -106,7 +106,9 @@ def get_category_from_tags(row):
     # 18-22. Transit
     if highway == 'bus_stop': return "q18_bus_stop"
     if amenity == 'taxi': return "q19_taxi"
-    if station == 'subway' or row.get('railway') == 'station': return "q20_subway"
+    is_station = row.get('railway') == 'station' or row.get('public_transport') == 'station'
+    if is_station and (station == 'subway' or row.get('subway') == 'yes'):
+        return "q20_subway"
     if amenity == 'bus_station' or row.get('aeroway') == 'terminal': return "q21_terminal"
     if highway in ['primary', 'secondary']: return "q22_main_street"
 
@@ -220,10 +222,12 @@ def main(argv=None):
     graph = ox.graph_from_place(PLACE_NAME, network_type="walk")
     osm_tags = {
         "amenity": ["doctors", "clinic", "pharmacy", "hospital", "kindergarten", "school", "university", "college", "marketplace", "library", "cinema", "arts_centre", "theatre", "cafe", "taxi", "bus_station", "post_office", "townhall", "police", "fire_station", "place_of_worship"],
+        "healthcare": ["clinic", "hospital"],
         "shop": ["bakery", "greengrocer", "supermarket", "convenience", "clothes", "appliance", "mall", "department_store"],
         "leisure": ["park", "sports_centre", "pitch"],
         "highway": ["bus_stop", "pedestrian", "primary", "secondary"],
         "station": ["subway"],
+        "subway": ["yes"],
         "office": ["government", "company"],
         "landuse": ["commercial"]
     }
