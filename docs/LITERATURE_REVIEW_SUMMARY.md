@@ -36,7 +36,7 @@ The initial ratings are based on the existing paper summaries and the current re
 
 The [walking-speed evidence and methods note](WALKING_SPEED_EVIDENCE.md) integrates these references with the additional full-text reviews (§§3.20–3.30) and specifies how to select and test persona speeds.
 
-These are candidate references for parameter selection. The personas will first be derived from the questionnaire, and speed selection will then account for mean age and other relevant characteristics available for each group.
+These are candidate references for parameter selection. Once personas are derived, speed selection will account for each group's age-band distribution and relevant self-reported mobility characteristics. [Questionnaire analysis](QUESTIONNAIRE_ANALYSIS.md)
 
 | Thesis relevance | Study and setting | Values and use in Tehran |
 |---|---|---|
@@ -564,7 +564,7 @@ Yang et al. (2023), §3.32, add a five-minute full-weight plateau with a Gaussia
 
 Vale & Pereira (2017), §3.33, give an explicit way to set the slope after the full-weight range. In time units let $a$ be the end of full weight and $h>a$ the travel time at which weight is 0.5. Above $a$, the equivalent expression is $2^{-((t-a)/(h-a))^2}$. The 15-minute eligibility limit applies separately and this tail has positive weight at 15. The comparable calculations should document behaviour near the cutoff and distinguish changes in raw opportunity sums, gaps to the Tehran reference and neighborhood ranks. Ahmadipour et al. (2021), §3.34, provide a local mean trip distance for shopping and recreation, with no observed tolerance curve. Neither $a$ nor $h$ follows from that mean.
 
-**External source awaiting addition to the repository.** Ariza-Álvarez et al. (2021), _Comparing walking accessibility variations between groceries and other retail activities for seniors_. Section 3.2 derives 12 stated time-willingness curves across four subgroups and three retail types, and §3.3 uses negative exponential decay in the accessibility calculation. This is a source for the approach if the Tehran questionnaire contains comparable items on acceptable walking times. [University of Zaragoza PDF](https://zaguan.unizar.es/record/99389/files/texto_completo.pdf#page=1) · [DOI](https://doi.org/10.1016/j.retrec.2019.100745)
+**External source awaiting addition to the repository.** Ariza-Álvarez et al. (2021), _Comparing walking accessibility variations between groceries and other retail activities for seniors_. Section 3.2 derives 12 stated time-willingness curves across four subgroups and three retail types, and §3.3 uses negative exponential decay in the accessibility calculation. The approach illustrates the type of data needed for behavioral calibration. The Tehran questionnaire asks about the importance of proximity and does not record acceptable walking times. [University of Zaragoza PDF](https://zaguan.unizar.es/record/99389/files/texto_completo.pdf#page=1) · [DOI](https://doi.org/10.1016/j.retrec.2019.100745) · [Questionnaire analysis](QUESTIONNAIRE_ANALYSIS.md)
 
 The implemented Tehran function gives full weight through five minutes, declines linearly to one-third at minute 15, and excludes later destinations (D-13). The one-third boundary weight is a design choice. If the questionnaire measured acceptable walking times, those responses could inform a behavioral comparison.
 
